@@ -10,7 +10,8 @@ module.exports = L.handle(async (req, res, body) => {
   if (!L.isAddr(mint)) throw new L.HttpError(400, "Paste a valid Solana token address.");
   if (L.CA() && mint === L.CA()) throw new L.HttpError(400, "$FUNDED itself can't be traded in the test.");
   const R = L.RULES;
-  const cached = await L.load(false);
+  const P = L.pathFor(req);
+  const cached = await L.load(false, P);
   const liveId = (cached.doc.w[w] || []).find(id => cached.doc.ch[id] && cached.doc.ch[id].st === "live");
   const held = liveId ? Object.keys(cached.doc.ch[liveId].pos) : [];
   const { px, solUsd } = await L.prices([mint, ...held]);
@@ -52,6 +53,6 @@ module.exports = L.handle(async (req, res, body) => {
     ch.n++; ch.v = (ch.v || 0) + 1;
     L.mark(doc, ch, px, solUsd, true);
     return { ch };
-  });
+  }, P);
   return { current: L.detail(out.ch, px, solUsd), closed: !!out.closed || out.ch.st !== "live" };
 });

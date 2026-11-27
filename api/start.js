@@ -17,6 +17,6 @@ module.exports = L.handle(async (req, res, body) => {
     const c = { id, w, at: t, end: t + L.RULES.days * L.DAY, st: "live", cash: L.RULES.start, pos: {}, tr: [], eq: [[t, L.RULES.start]], lo: L.RULES.start, hi: L.RULES.start, eqNow: L.RULES.start, n: 0, v: 1 };
     doc.ch[id] = c; doc.w[w] = ids.concat(id); doc.stats.started++;
     return c;
-  });
+  }, L.pathFor(req));
   return { current: L.detail(ch, {}, 150), hold };
 });

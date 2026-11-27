@@ -11,7 +11,8 @@ module.exports = L.handle(async (req, res) => {
     return Object.assign(base, { stats: { started: 0, passed: 0, failed: 0 }, live: [], verdicts: [], top: null, solUsd, treasury: await L.treasury(solUsd) });
   }
   const cron = !!req.query.cron;
-  const cached = await L.load(cron);
+  const P = L.pathFor(req);
+  const cached = await L.load(cron, P);
   const mintsOf = doc => [...new Set(Object.values(doc.ch).filter(c => c.st === "live").flatMap(c => Object.keys(c.pos)))];
   const { px, solUsd } = await L.prices(mintsOf(cached.doc));
 
@@ -19,7 +20,7 @@ module.exports = L.handle(async (req, res) => {
   let doc = structuredClone(cached.doc), dirty = false;
   Object.values(doc.ch).forEach(c => { if (L.mark(doc, c, px, solUsd)) dirty = true; });
   if (dirty){
-    try { doc = await L.mutate(d => { Object.values(d.ch).forEach(c => L.mark(d, c, px, solUsd)); return d; }); }
+    try { doc = await L.mutate(d => { Object.values(d.ch).forEach(c => L.mark(d, c, px, solUsd)); return d; }, P); }
     catch (e){ /* someone else is writing: show the dry run */ }
   }
   const all = Object.values(doc.ch);

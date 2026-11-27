@@ -6,7 +6,8 @@ module.exports = L.handle(async (req, res) => {
   if (!L.isAddr(w)) throw new L.HttpError(400, "That is not a Solana wallet address.");
   const base = { w, rules: L.publicRules(), storage: L.hasStore() };
   if (!L.hasStore()) return Object.assign(base, { current: null, history: [], stats: { runs: 0, passed: 0, failed: 0, best: null } });
-  const cached = await L.load(!!req.query.fresh);
+  const P = L.pathFor(req);
+  const cached = await L.load(!!req.query.fresh, P);
   const ids = cached.doc.w[w] || [];
   const liveId = ids.find(id => cached.doc.ch[id] && cached.doc.ch[id].st === "live");
   let doc = cached.doc, px = {}, solUsd = 150;
@@ -14,7 +15,7 @@ module.exports = L.handle(async (req, res) => {
     ({ px, solUsd } = await L.prices(Object.keys(doc.ch[liveId].pos)));
     doc = structuredClone(cached.doc);
     if (L.mark(doc, doc.ch[liveId], px, solUsd)){
-      try { doc = await L.mutate(d => { L.mark(d, d.ch[liveId], px, solUsd); return d; }); } catch (e){}
+      try { doc = await L.mutate(d => { L.mark(d, d.ch[liveId], px, solUsd); return d; }, P); } catch (e){}
     }
   }
   const runs = ids.map(id => doc.ch[id]).filter(Boolean);

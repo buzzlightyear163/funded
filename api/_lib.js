@@ -52,52 +52,55 @@ async function rpc(method, params){
 
 /* ===== storage: one private blob, ETag-checked writes ===== */
 const PATH = "desk/desk.json";
+// ?sandbox=1 uses a separate document, so the live site can be tested without touching the real desk.
+const pathFor = req => (req && req.query && req.query.sandbox === "1") ? "sandbox/desk.json" : PATH;
 const LOCAL = process.env.FUNDED_LOCAL_STORE || "";   // local tests only: a JSON file instead of Blob
 const hasStore = () => !!(LOCAL || process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const empty = () => ({ v: 1, seq: 0, ch: {}, w: {}, stats: { started: 0, passed: 0, failed: 0 } });
-let mem = null;
-async function load(fresh){
+const MEM = {};
+async function load(fresh, path = PATH){
   if (!hasStore()) throw new HttpError(503, "The desk opens when storage is connected.");
-  if (!fresh && mem && now() - mem.at < 20000) return mem;
+  const m = MEM[path];
+  if (!fresh && m && now() - m.at < 20000) return m;
+  const file = LOCAL && (path === PATH ? LOCAL : LOCAL.replace(/\.json$/, ".sandbox.json"));
   if (LOCAL){
-    const doc = fs.existsSync(LOCAL) ? JSON.parse(fs.readFileSync(LOCAL, "utf8")) : null;
-    mem = { doc: doc || empty(), etag: doc ? String(doc.seq) : null, at: now() };
-    return mem;
+    const doc = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+    return (MEM[path] = { doc: doc || empty(), etag: doc ? String(doc.seq) : null, at: now() });
   }
   const { get } = require("@vercel/blob");
-  const r = await get(PATH, { access: "private", useCache: false });
-  if (!r || r.statusCode !== 200){ mem = { doc: empty(), etag: null, at: now() }; return mem; }
+  const r = await get(path, { access: "private", useCache: false });
+  if (!r || r.statusCode !== 200) return (MEM[path] = { doc: empty(), etag: null, at: now() });
   const doc = JSON.parse(await new Response(r.stream).text());
-  mem = { doc, etag: r.blob.etag, at: now() };
-  return mem;
+  return (MEM[path] = { doc, etag: r.blob.etag, at: now() });
 }
-async function save(doc, etag){
+async function save(doc, etag, path = PATH){
   doc.seq = (doc.seq || 0) + 1; doc.at = now();
   if (LOCAL){
-    const cur = fs.existsSync(LOCAL) ? String(JSON.parse(fs.readFileSync(LOCAL, "utf8")).seq) : null;
+    const file = path === PATH ? LOCAL : LOCAL.replace(/\.json$/, ".sandbox.json");
+    const cur = fs.existsSync(file) ? String(JSON.parse(fs.readFileSync(file, "utf8")).seq) : null;
     if (cur !== etag){ const e = new Error("precondition"); e.conflict = true; throw e; }
-    fs.writeFileSync(LOCAL, JSON.stringify(doc));
-    mem = { doc, etag: String(doc.seq), at: now() };
+    fs.writeFileSync(file, JSON.stringify(doc));
+    MEM[path] = { doc, etag: String(doc.seq), at: now() };
     return;
   }
   const { put } = require("@vercel/blob");
   const opts = { access: "private", contentType: "application/json", addRandomSuffix: false, cacheControlMaxAge: 60 };
   if (etag){ opts.allowOverwrite = true; opts.ifMatch = etag; } else opts.allowOverwrite = false;
   try {
-    const r = await put(PATH, JSON.stringify(doc), opts);
-    mem = { doc, etag: r.etag || null, at: r.etag ? now() : 0 };
+    const r = await put(path, JSON.stringify(doc), opts);
+    MEM[path] = { doc, etag: r.etag || null, at: r.etag ? now() : 0 };
   } catch (e){
     if (/precondition|already exists|BlobPreconditionFailed/i.test((e && (e.name + " " + e.message)) || "")) e.conflict = true;
     throw e;
   }
 }
 // Read fresh, change, write with the ETag. Retries if another request wrote in between.
-async function mutate(fn){
+async function mutate(fn, path = PATH){
   for (let i = 0; i < 5; i++){
-    const { doc, etag } = await load(true);
+    const { doc, etag } = await load(true, path);
     const out = await fn(doc);
     if (out && out.noWrite) return out;
-    try { await save(doc, etag); return out; }
+    try { await save(doc, etag, path); return out; }
     catch (e){ if (!e.conflict) throw e; await new Promise(r => setTimeout(r, 80 + Math.random() * 220)); }
   }
   throw new HttpError(409, "The desk is busy. Try again.");
@@ -290,4 +293,4 @@ function handle(fn){
   };
 }
 
-module.exports = { RULES, TARGET, FLOOR, DAY, HttpError, now, r4, isAddr, CA, hasStore, load, mutate, prices, fillBuy, fillSell, posValue, equityOf, mark, close, summary, detail, publicRules, verifySig, makeToken, readToken, holding, treasury, handle, pctTxt };
+module.exports = { pathFor, RULES, TARGET, FLOOR, DAY, HttpError, now, r4, isAddr, CA, hasStore, load, mutate, prices, fillBuy, fillSell, posValue, equityOf, mark, close, summary, detail, publicRules, verifySig, makeToken, readToken, holding, treasury, handle, pctTxt };
