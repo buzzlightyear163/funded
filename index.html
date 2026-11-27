@@ -534,7 +534,7 @@ button.chip:hover{border-color:var(--line-2);color:var(--ink)}
 <!-- @fold -->
 
     <section class="sec" id="challenge">
-      <div class="head"><div><h2>Your challenge</h2><p>10 SOL of paper, real coins, real prices. Every fill pays slippage from the pool’s liquidity and a <span id="r-fee">1</span>% swap fee, priced by the server, not your browser.</p></div><span class="dot" id="me-dot">Signed out</span></div>
+      <div class="head"><div><h2>Your challenge</h2><p>10 SOL of paper, real coins, real prices from DexScreener and Raydium. Every fill pays slippage from the pool’s depth and a <span id="r-fee">1</span>% swap fee, priced by the server, not your browser.</p></div><span class="dot" id="me-dot">Signed out</span></div>
       <div id="mine"></div>
     </section>
 
@@ -565,7 +565,7 @@ button.chip:hover{border-color:var(--line-2);color:var(--ink)}
     </section>
 
     <section class="sec" id="coins">
-      <div class="head"><div><h2>Tradable coins</h2><p>Live coins from Raydium LaunchLab. Any Solana coin works too: paste its CA in your challenge. The rule is at least <span id="r-liq">$10K</span> liquidity.</p></div><div class="tabs" id="tabs"><button type="button" class="on" data-tab="trending">Trending</button><button type="button" data-tab="new">New</button><button type="button" data-tab="graduated">Graduated</button></div></div>
+      <div class="head"><div><h2>Tradable coins</h2><p>Live coins from Raydium LaunchLab. Any Solana coin works too: paste its CA in your challenge. The rule is at least <span id="r-liq">$10K</span> liquidity. On a bonding curve, the curve is the pool and its depth is about the market cap.</p></div><div class="tabs" id="tabs"><button type="button" class="on" data-tab="trending">Trending</button><button type="button" data-tab="new">New</button><button type="button" data-tab="graduated">Graduated</button></div></div>
       <div class="card tbl cnt">
         <div class="tbl-note" data-mode-note hidden><span></span><span data-dot>Preview</span></div>
         <div class="thead"><span>Coin</span><span class="r">Mcap</span><span class="r">Liquidity</span><span class="r">To graduation</span><span class="r">Age</span><span class="r"></span></div>
@@ -591,8 +591,8 @@ button.chip:hover{border-color:var(--line-2);color:var(--ink)}
     <section class="sec" id="docs">
       <div class="head"><div><h2>Docs</h2><p>How the test works, what is live today, and what is still a preview.</p></div><a class="btn sm" data-docs>Full docs</a></div>
       <div class="dgrid">
-        <article class="card"><h3>The test</h3><p>Hold <span data-ticker>$FUNDED</span>, sign in with your wallet and get 10 SOL of paper. Reach 12 SOL of equity within 7 days and you pass. If your equity touches 9 SOL at any point the server sees it, you fail. One coin can never hold more than 2 SOL of your cost, and only coins with at least $10K liquidity can be bought.</p></article>
-        <article class="card"><h3>What is live</h3><p>Sign-in, the holder check, paper fills on live DexScreener prices with slippage and fees, the rule engine, the leaderboard, verdicts, trader profiles and the treasury balance read from the platform fee vault. All of it runs on this site today.</p></article>
+        <article class="card"><h3>The test</h3><p>Hold <span data-ticker>$FUNDED</span>, sign in with your wallet and get 10 SOL of paper. Reach 12 SOL of equity within 7 days and you pass. If your equity touches 9 SOL at any point the server sees it, you fail. One coin can never hold more than 2 SOL of your cost, and only coins with at least $10K liquidity (or curve depth) can be bought.</p></article>
+        <article class="card"><h3>What is live</h3><p>Sign-in, the holder check, paper fills on live DexScreener and Raydium LaunchLab prices with slippage and fees, the rule engine, the leaderboard, verdicts, trader profiles and the treasury balance read from the platform fee vault. All of it runs on this site today.</p></article>
         <article class="card"><h3>What is a preview</h3><p>Funded wallets, payouts and the <span class="r-split">80</span>/<span class="r-split2">20</span> profit split are not live. When you pass, the site shows the wallet you would get. No real SOL moves, and nothing on this site can move your funds.</p></article>
         <article class="card receipt" id="fees-doc"></article>
       </div>
@@ -868,10 +868,24 @@ const EX_VERDICTS = [["pass", "Tc4m…Jw2s", "+21.6% in 5d 4h", "2h"], ["fail", 
 let desk = null, me = null, myW = null, tok = null, hold = null, sel = null, tab = "trending", showN = 10, vdTab = "all", lastAt = null, prof = null, busy = false, flash = null;
 try { const s = JSON.parse(localStorage.getItem("funded.tok") || "null"); if (s && s.exp > Date.now()) { tok = s; hold = s.hold || null; } } catch (e){}
 
+/* ---------- quotes: DexScreener first, then Raydium's LaunchLab API for coins still on a bonding curve ---------- */
+const RX = new Map();
+async function loadQuotes(mints){
+  await L.loadPrices(mints);
+  const miss = [...new Set(mints)].filter(m => L.isAddr(m) && !(L.info(m) && L.info(m).priceUsd > 0) && (!RX.has(m) || Date.now() - RX.get(m).at > 20000));
+  for (let i = 0; i < miss.length; i += 50){
+    try {
+      const j = await L.fetchVia(`https://launch-mint-v1.raydium.io/get/by/mints?ids=${miss.slice(i, i + 50).join(",")}`);
+      ((j && j.data && j.data.rows) || []).forEach(r => { const mc = +r.marketCap || 0, sup = +r.supply || 0; if (r.mint && mc > 0 && sup > 0) RX.set(r.mint, { mint: r.mint, priceUsd: mc / sup, liq: mc, curve: true, sym: L.clean(r.symbol), name: r.name || r.symbol, img: r.imgUrl, mcap: mc, at: Date.now() }); });
+    } catch (e){}
+  }
+}
+const qi = m => { const i = L.info(m); return i && i.priceUsd > 0 ? i : RX.get(m) || null; };
+const depthOf = c => { const i = qi(c.mint); return i ? { v: i.liq, curve: !!i.curve } : c.mcap ? { v: c.mcap, curve: !c.grad } : null; };
 /* ---------- paper fills, same maths as the server (for estimates and live marking between server checks) ---------- */
-const reserve = (liq, sol) => Math.max(.5, (liq / 2) / sol);
-function estBuy(sol, i){ const s = L.solUsd || 150, spot = i.priceUsd / s, Y = reserve(i.liq, s), net = sol * (1 - R.fee / 100), avg = spot * (1 + net / Y); return { qty: net / avg, avg, impact: (avg / spot - 1) * 100, feeSol: sol * R.fee / 100 }; }
-function estSell(qty, i){ const s = L.solUsd || 150, spot = i.priceUsd / s, Y = reserve(i.liq, s), q = qty * spot; return Y * q / (Y + q) * (1 - R.fee / 100); }
+const reserve = (i, sol) => Math.max(.5, (i.curve ? i.liq : i.liq / 2) / sol);
+function estBuy(sol, i){ const s = L.solUsd || 150, spot = i.priceUsd / s, Y = reserve(i, s), net = sol * (1 - R.fee / 100), avg = spot * (1 + net / Y); return { qty: net / avg, avg, impact: (avg / spot - 1) * 100, feeSol: sol * R.fee / 100 }; }
+function estSell(qty, i){ const s = L.solUsd || 150, spot = i.priceUsd / s, Y = reserve(i, s), q = qty * spot; return Y * q / (Y + q) * (1 - R.fee / 100); }
 
 /* ---------- the challenge card ---------- */
 const charts = new Map();
@@ -1069,22 +1083,22 @@ let amt = 0.5;
 async function pick(mint){
   if (!L.isAddr(mint)){ sel = { err: "That isn’t a Solana token address." }; renderTbox(); return; }
   sel = { mint, loading: true }; renderTbox();
-  await L.loadPrices([mint]);
-  const i = L.info(mint);
-  sel = i ? { mint, i } : { mint, err: "No live price on DexScreener for this coin yet." };
+  await loadQuotes([mint]);
+  const i = qi(mint);
+  sel = i ? { mint, i } : { mint, err: "No live price for this coin on DexScreener or LaunchLab yet." };
   renderTbox();
 }
 function renderTbox(){
   const box = $("tbox"); if (!box || !me || !me.current) return;
   const cur = me.current, held = sel && sel.mint ? cur.pos.find(p => p.m === sel.mint) : null;
-  const elig = L.coins.map(c => ({ c, i: L.info(c.mint) })).filter(x => x.i && x.i.liq >= R.minLiq).slice(0, 8);
+  const elig = L.coins.map(c => ({ c, d: depthOf(c) })).filter(x => x.d && x.d.v >= R.minLiq).sort((a, b) => b.d.v - a.d.v).slice(0, 8);
   let body = "";
   if (sel && sel.loading) body = `<div class="sel"><span class="muted">Loading price…</span></div>`;
   else if (sel && sel.err) body = `<div class="msg bad">${L.esc(sel.err)}</div>`;
   else if (sel && sel.i){
     const i = sel.i, liqOk = i.liq >= R.minLiq, room = Math.max(0, R.maxPos - (held ? held.c : 0));
     const a = +amt || 0, e = a > 0 ? estBuy(a, i) : null;
-    const checks = [[`Liquidity ${L.usd(i.liq)} ≥ ${L.usd(R.minLiq)}`, liqOk], [`Position after ${f2((held ? held.c : 0) + a)} / ${R.maxPos} SOL`, a <= room + 1e-9], [`Cash ${f2(cur.cash)} SOL`, a <= cur.cash + 1e-9], [`At least ${R.minTrade} SOL`, a >= R.minTrade]];
+    const checks = [[`${i.curve ? "Curve depth" : "Liquidity"} ${L.usd(i.liq)} ≥ ${L.usd(R.minLiq)}`, liqOk], [`Position after ${f2((held ? held.c : 0) + a)} / ${R.maxPos} SOL`, a <= room + 1e-9], [`Cash ${f2(cur.cash)} SOL`, a <= cur.cash + 1e-9], [`At least ${R.minTrade} SOL`, a >= R.minTrade]];
     const ok = checks.every(c => c[1]) && !busy;
     body = `<div class="sel">${L.av(i.img, i.sym)}<div class="nm"><b>${L.esc(i.name || i.sym)}</b><small>$${L.esc((i.sym || "").toUpperCase())} · ${L.short(sel.mint)}</small></div><div class="px">${L.usd(i.priceUsd)}<small>mcap ${L.usd(i.mcap)}</small></div></div>
       <div class="amt"><label class="in"><input id="amt" type="text" inputmode="decimal" value="${a || ""}" aria-label="Amount in SOL"><span>SOL</span></label></div>
@@ -1095,7 +1109,7 @@ function renderTbox(){
   } else body = `<p class="muted" style="font-size:14px">Paste a CA or pick a LaunchLab coin below. The server prices every fill itself.</p>`;
   box.innerHTML = `<div class="chead" style="height:auto"><span>Trade</span><span>${f2(cur.cash)} SOL cash</span></div>
     <form class="search" id="pick" novalidate><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><input id="pick-q" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a coin’s CA" value="${sel && sel.mint ? sel.mint : ""}" aria-label="Coin contract address"><button class="btn sm" type="submit">Load</button></form>
-    <div class="picks">${elig.length ? elig.map(x => `<button class="chip" type="button" data-pick="${x.c.mint}">${L.av(x.c.img, x.c.sym)}$${L.esc(x.c.sym.toUpperCase())}</button>`).join("") : `<span class="note">LaunchLab coins with ${L.usd(R.minLiq)}+ liquidity show here.</span>`}</div>
+    <div class="picks">${elig.length ? elig.map(x => `<button class="chip" type="button" data-pick="${x.c.mint}">${L.av(x.c.img, x.c.sym)}$${L.esc(x.c.sym.toUpperCase())}</button>`).join("") : `<span class="note">LaunchLab coins with ${L.usd(R.minLiq)}+ depth show here.</span>`}</div>
     ${body}
     ${flash ? `<div class="msg ${flash[0]}">${L.esc(flash[1])}</div>` : ""}`;
   $("pick").onsubmit = e => { e.preventDefault(); flash = null; pick($("pick-q").value.trim()); };
@@ -1107,9 +1121,9 @@ function renderTbox(){
 // Live marking between server checks: same maths as the server, on fresh DexScreener prices.
 async function liveMark(){
   const cur = me && me.current; if (!cur || !cur.pos.length || busy) return;
-  await L.loadPrices(cur.pos.map(p => p.m));
+  await loadQuotes(cur.pos.map(p => p.m));
   let eq = cur.cash;
-  cur.pos.forEach(p => { const i = L.info(p.m); if (i && i.liq){ p.val = estSell(p.q, i); p.pnl = (p.val / p.c - 1) * 100; } eq += p.val; });
+  cur.pos.forEach(p => { const i = qi(p.m); if (i && i.liq){ p.val = estSell(p.q, i); p.pnl = (p.val / p.c - 1) * 100; } eq += p.val; });
   cur.eq = eq; cur.pnl = (eq / R.start - 1) * 100;
   const ae = document.activeElement; if (ae && ae.id === "amt") return;
   renderMine();
@@ -1147,8 +1161,8 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.ma
 /* ---------- coins ---------- */
 function renderCoins(){
   const l = L.sortCoins(L.coins, tab).slice(0, showN);
-  put("rows", l.map(c => { const i = L.info(c.mint), liq = i ? i.liq : null, ok = liq != null && liq >= R.minLiq;
-    return `<div class="trow"><div class="coin">${L.av(c.img, c.sym)}<div class="nm"><b>${L.esc(c.name)}</b><small>$${L.esc(c.sym.toUpperCase())}</small></div></div><div class="n r hm">${L.usd(c.mcap)}</div><div class="n r ${liq == null ? "muted" : ok ? "up" : "down"}">${liq == null ? "—" : L.usd(liq)}</div>${L.prog(c).replace('class="prog r full"', 'class="prog r hm"')}<div class="n r hm muted">${L.age(c.at)}</div><div class="r" style="display:flex;justify-content:flex-end"><button class="btn sm" type="button" data-trade="${c.mint}">Trade</button></div></div>`; }).join("") || `<div class="empty">Loading coins from Raydium LaunchLab…</div>`);
+  put("rows", l.map(c => { const d = depthOf(c), liq = d ? d.v : null, ok = liq != null && liq >= R.minLiq;
+    return `<div class="trow"><div class="coin">${L.av(c.img, c.sym)}<div class="nm"><b>${L.esc(c.name)}</b><small>$${L.esc(c.sym.toUpperCase())}</small></div></div><div class="n r hm">${L.usd(c.mcap)}</div><div class="n r ${liq == null ? "muted" : ok ? "up" : "down"}">${liq == null ? "—" : L.usd(liq)}${d && d.curve ? `<small>curve</small>` : ""}</div>${L.prog(c).replace('class="prog r full"', 'class="prog r hm"')}<div class="n r hm muted">${L.age(c.at)}</div><div class="r" style="display:flex;justify-content:flex-end"><button class="btn sm" type="button" data-trade="${c.mint}">Trade</button></div></div>`; }).join("") || `<div class="empty">Loading coins from Raydium LaunchLab…</div>`);
   const m = $("more"); if (m) m.hidden = L.sortCoins(L.coins, tab).length <= showN;
 }
 document.addEventListener("click", e => {

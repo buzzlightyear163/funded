@@ -13,7 +13,7 @@ const RULES = {
   days: 7,          // length of the test
   maxPos: 2,        // max SOL in one coin (cost basis)
   minTrade: 0.05,   // smallest buy in SOL
-  minLiq: 10000,    // min pool liquidity in USD to trade a coin
+  minLiq: 10000,    // min liquidity in USD to trade a coin (on a LaunchLab curve: the curve's depth ≈ market cap)
   fee: 1,           // simulated swap fee in % on every fill
   minHold: 1,       // $FUNDED tokens a wallet must hold to start (checked live over RPC)
   split: 80         // larp: trader keeps this % of a funded wallet's profit, the rest buys $FUNDED
@@ -129,6 +129,20 @@ async function prices(mints){
         chunk.forEach(m => PX.set(m, best.get(m) || { mint: m, missing: true, at: now() }));
       } catch (e){ /* keep the last prices we had */ }
     }
+    // Coins still on a LaunchLab bonding curve (or not on DexScreener yet): price from Raydium's LaunchLab API.
+    // The curve is the pool; its depth is about the coin's market cap (the curve's virtual SOL reserve).
+    const missing = want.filter(m => { const p = PX.get(m); return !p || p.missing; });
+    for (let i = 0; i < missing.length; i += 50){
+      const chunk = missing.slice(i, i + 50);
+      try {
+        const j = await getJSON(`https://launch-mint-v1.raydium.io/get/by/mints?ids=${chunk.join(",")}`);
+        ((j && j.data && j.data.rows) || []).forEach(r => {
+          const mc = +r.marketCap || 0, sup = +r.supply || 0;
+          if (!r.mint || !(mc > 0) || !(sup > 0)) return;
+          PX.set(r.mint, { mint: r.mint, usd: mc / sup, liq: mc, curve: true, sym: String(r.symbol || "").replace(/^\$/, ""), name: String(r.name || "").trim(), img: r.imgUrl || null, mcap: mc, at: now() });
+        });
+      } catch (e){}
+    }
     if (!SOL.usd || now() - SOL.at > 120000){
       try {
         const j = await getJSON(`https://api.dexscreener.com/tokens/v1/solana/${WSOL}`); let b = 0;
@@ -145,14 +159,15 @@ async function prices(mints){
 // Buying spends SOL into the SOL side (reserve Y = half the liquidity, in SOL): avg price = spot * (1 + in / Y).
 // Selling q SOL worth of tokens at spot returns Y*q/(Y+q). Equity always uses the sell value, so a position
 // counts at what it would really fetch, slippage included.
-const reserveSol = (liqUsd, solUsd) => Math.max(0.5, (liqUsd / 2) / solUsd);
+// A DEX pool holds half its liquidity on the SOL side; a bonding curve's depth is its whole virtual reserve.
+const reserveSol = (p, solUsd) => Math.max(0.5, (p.curve ? p.liq : p.liq / 2) / solUsd);
 function fillBuy(sol, p, solUsd){
-  const spot = p.usd / solUsd, Y = reserveSol(p.liq, solUsd), net = sol * (1 - RULES.fee / 100);
+  const spot = p.usd / solUsd, Y = reserveSol(p, solUsd), net = sol * (1 - RULES.fee / 100);
   const avg = spot * (1 + net / Y);
   return { qty: net / avg, avg, spot, impact: (avg / spot - 1) * 100 };
 }
 function fillSell(qty, p, solUsd){
-  const spot = p.usd / solUsd, Y = reserveSol(p.liq, solUsd), q = qty * spot;
+  const spot = p.usd / solUsd, Y = reserveSol(p, solUsd), q = qty * spot;
   const out = Y * q / (Y + q) * (1 - RULES.fee / 100);
   return { sol: out, spot, impact: q > 0 ? (1 - out / q) * 100 : 0 };
 }
@@ -160,7 +175,7 @@ function fillSell(qty, p, solUsd){
 // A coin with no price for 30+ minutes (pulled or rugged) counts as zero, so a dead coin can't hold equity up.
 function posValue(pos, px, solUsd){
   const fresh = px[pos.m], old = pos.lp && now() - (pos.lpAt || 0) < 30 * 60 * 1000;
-  const p = fresh || (old ? { usd: pos.lp * solUsd, liq: pos.ll || 0 } : null);
+  const p = fresh || (old ? { usd: pos.lp * solUsd, liq: pos.ll || 0, curve: pos.cv } : null);
   if (!p) return { val: 0, spot: 0, stale: true };
   const f = fillSell(pos.q, p, solUsd);
   return { val: f.sol, spot: f.spot, stale: !px[pos.m] };
@@ -171,7 +186,7 @@ function equityOf(ch, px, solUsd){
   let eq = ch.cash;
   Object.values(ch.pos).forEach(pos => {
     const v = posValue(pos, px, solUsd); eq += v.val;
-    if (px[pos.m]){ pos.lp = px[pos.m].usd / solUsd; pos.ll = px[pos.m].liq; pos.lpAt = now(); }
+    if (px[pos.m]){ pos.lp = px[pos.m].usd / solUsd; pos.ll = px[pos.m].liq; pos.cv = !!px[pos.m].curve; pos.lpAt = now(); }
   });
   return eq;
 }

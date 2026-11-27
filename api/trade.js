@@ -26,14 +26,14 @@ module.exports = L.handle(async (req, res, body) => {
     if (side === "buy"){
       const sol = +body.sol;
       if (!isFinite(sol) || sol < R.minTrade) throw new L.HttpError(400, `The smallest buy is ${R.minTrade} SOL.`);
-      if (!p) throw new L.HttpError(400, "No live price for this coin on DexScreener yet.");
-      if (p.liq < R.minLiq) throw new L.HttpError(400, `Liquidity is $${Math.round(p.liq).toLocaleString("en-US")}. The rule is at least $${R.minLiq.toLocaleString("en-US")}.`);
+      if (!p) throw new L.HttpError(400, "No live price for this coin on DexScreener or LaunchLab yet.");
+      if (p.liq < R.minLiq) throw new L.HttpError(400, `${p.curve ? "Curve depth" : "Liquidity"} is $${Math.round(p.liq).toLocaleString("en-US")}. The rule is at least $${R.minLiq.toLocaleString("en-US")}.`);
       if (sol > ch.cash + 1e-9) throw new L.HttpError(400, `You have ${ch.cash.toFixed(2)} SOL in cash.`);
       const pos = ch.pos[mint] || { m: mint, q: 0, c: 0, sym: p.sym, name: p.name, img: p.img };
       const room = R.maxPos - pos.c;
       if (sol > room + 1e-9) throw new L.HttpError(400, `Max position is ${R.maxPos} SOL per coin. You can add ${Math.max(0, room).toFixed(2)} SOL more here.`);
       const f = L.fillBuy(sol, p, solUsd);
-      pos.q += f.qty; pos.c = L.r4(pos.c + sol); pos.lp = f.spot; pos.ll = p.liq; pos.lpAt = t;
+      pos.q += f.qty; pos.c = L.r4(pos.c + sol); pos.lp = f.spot; pos.ll = p.liq; pos.cv = !!p.curve; pos.lpAt = t;
       ch.pos[mint] = pos; ch.cash = L.r4(ch.cash - sol);
       ch.tr.push({ t, s: "b", m: mint, sym: p.sym, sol: L.r4(sol), q: f.qty, px: f.avg, imp: L.r4(f.impact) });
     } else {
@@ -42,7 +42,7 @@ module.exports = L.handle(async (req, res, body) => {
       const frac = Math.min(1, Math.max(0, +body.frac || 1));
       if (frac <= 0) throw new L.HttpError(400, "Pick how much to sell.");
       const q = frac >= 0.999 ? pos.q : pos.q * frac;
-      const fresh = p || (pos.lp && t - (pos.lpAt || 0) < 30 * 60 * 1000 ? { usd: pos.lp * solUsd, liq: pos.ll } : null);
+      const fresh = p || (pos.lp && t - (pos.lpAt || 0) < 30 * 60 * 1000 ? { usd: pos.lp * solUsd, liq: pos.ll, curve: pos.cv } : null);
       const f = fresh ? L.fillSell(q, fresh, solUsd) : { sol: 0, spot: 0, impact: 100 };
       const cost = frac >= 0.999 ? pos.c : pos.c * frac;
       ch.cash = L.r4(ch.cash + f.sol);
