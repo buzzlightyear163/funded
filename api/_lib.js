@@ -96,14 +96,16 @@ async function save(doc, etag, path = PATH){
 }
 // Read fresh, change, write with the ETag. Retries if another request wrote in between.
 async function mutate(fn, path = PATH){
+  let last = "";
   for (let i = 0; i < 5; i++){
     const { doc, etag } = await load(true, path);
     const out = await fn(doc);
     if (out && out.noWrite) return out;
     try { await save(doc, etag, path); return out; }
-    catch (e){ if (!e.conflict) throw e; await new Promise(r => setTimeout(r, 80 + Math.random() * 220)); }
+    catch (e){ if (!e.conflict) throw e; last = `${e.name}: ${e.message} (etag ${etag})`; await new Promise(r => setTimeout(r, 80 + Math.random() * 220)); }
   }
-  throw new HttpError(409, "The desk is busy. Try again.");
+  console.error("desk write conflict", path, last);
+  throw new HttpError(409, "The desk is busy. Try again." + (path !== PATH ? " " + last : ""));
 }
 
 /* ===== prices (DexScreener) ===== */
