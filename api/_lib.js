@@ -71,7 +71,9 @@ async function load(fresh, path = PATH){
   const r = await get(path, { access: "private", useCache: false });
   if (!r || r.statusCode !== 200) return (MEM[path] = { doc: empty(), etag: null, at: now() });
   const doc = JSON.parse(await new Response(r.stream).text());
-  return (MEM[path] = { doc, etag: r.blob.etag, at: now() });
+  // The CDN can hand back a weak ETag (W/"…") for a compressed read; the write check wants the strong one.
+  const etag = String(r.blob.etag || "").replace(/^W\//, "") || null;
+  return (MEM[path] = { doc, etag, at: now() });
 }
 async function save(doc, etag, path = PATH){
   doc.seq = (doc.seq || 0) + 1; doc.at = now();
