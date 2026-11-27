@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"lab-head";src:url("file:///home/claude/labkit/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"lab-body";src:url("file:///home/claude/labkit/node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2");font-weight:100 900}
+@font-face{font-family:"lab-mono";src:url("file:///home/claude/labkit/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2");font-weight:100 900}
+:root{--bg:#060D0A;--panel:#0B1611;--panel-2:#08110D;--line:#15291E;--line-2:#1F3B2C;--ink:#E8F4EC;--ink-2:#AFC6B8;--ink-3:#7B9586;--faint:#4B6455;--accent:#6CF2A6;--down:#FF5D6C}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"lab-body",sans-serif}
+.head{font-family:"lab-head",sans-serif;font-weight:700;font-stretch:78%;letter-spacing:-.012em;line-height:.96}
+.mono{font-family:"lab-mono",monospace}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;opacity:.32;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,transparent 78%)}
+.layer{position:absolute;inset:0;opacity:0}
+.acc{color:var(--accent)}.red{color:var(--down)}
+.w{display:inline-block}
+/* s1 */
+#s1{display:flex;flex-direction:column;justify-content:center;padding-left:180px}
+#s1 .head{font-size:150px}
+#s1 .lab{font-size:22px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:34px}
+/* s2 */
+#s2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px}
+#s2 .brand{display:flex;align-items:center;gap:40px}
+#s2 .brand svg{width:170px;height:170px}
+#s2 .wm{font-size:190px;letter-spacing:.06em}
+#s2 .tag{font-size:76px}
+/* s3 */
+#s3 .cap{position:absolute;left:0;right:0;top:70px;text-align:center;font-size:30px;letter-spacing:.12em;color:var(--ink-2)}
+#card{position:absolute;left:330px;top:150px;width:1260px;height:840px;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+#card .t{display:flex;justify-content:space-between;align-items:center;height:78px;padding:0 34px;border-bottom:1px solid var(--line)}
+#card .t b{font-family:"lab-head";font-weight:700;font-stretch:78%;font-size:32px}
+.live{display:inline-flex;align-items:center;gap:12px;font-family:"lab-mono";font-size:18px;letter-spacing:.1em;color:var(--ink-2)}
+.live::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(108,242,166,.2)}
+#card .bd{padding:26px 34px;display:flex;flex-direction:column;gap:22px}
+.who{display:flex;align-items:center;gap:16px}
+.av{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel-2);display:grid;place-items:center;font:500 16px "lab-mono";color:var(--accent)}
+.who b{font:500 24px "lab-mono"}.who small{display:block;font-size:19px;color:var(--ink-3);margin-top:2px}
+#tag{margin-left:auto;font:16px "lab-mono";letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:7px 16px;border:1px solid}
+.nums{display:flex;align-items:flex-end;gap:40px}
+#eq{font:400 96px "lab-mono";letter-spacing:-.04em;line-height:1}
+#eq small{font-size:34px;color:var(--ink-3);margin-left:10px;letter-spacing:0}
+.k{display:flex;flex-direction:column;gap:8px;padding-left:28px;border-left:1px solid var(--line)}
+.k span{font:15px "lab-mono";letter-spacing:.1em;color:var(--ink-3)}.k b{font:400 38px "lab-mono"}
+#pnl{font:24px "lab-mono";margin-top:10px}
+.ch{border:1px solid var(--line);border-radius:14px;background:var(--panel-2);height:330px;position:relative}
+.ch svg{position:absolute;inset:0;width:100%;height:100%}
+.rail{position:relative;height:18px;display:flex;gap:3px}
+.rail .lo{width:33.3%;border-radius:9px 0 0 9px;background:rgba(255,93,108,.14);border:1px solid rgba(255,93,108,.45)}
+.rail .hi{flex:1;border-radius:0 9px 9px 0;background:rgba(108,242,166,.12);border:1px solid rgba(108,242,166,.3);position:relative;overflow:hidden}
+.rail .hi i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.rail .mk{position:absolute;top:-8px;width:3px;height:34px;background:var(--ink)}
+.ends{display:flex;justify-content:space-between;font:17px "lab-mono";letter-spacing:.06em;color:var(--ink-3);margin-top:-8px}
+#stamp{position:absolute;right:70px;top:300px;transform:rotate(-8deg);border:6px solid var(--accent);color:var(--accent);border-radius:16px;padding:10px 34px;font-family:"lab-head";font-weight:800;font-stretch:78%;font-size:130px;letter-spacing:.02em;opacity:0;background:rgba(6,13,10,.82)}
+/* s4 */
+#s4{display:flex;flex-direction:column;justify-content:center;padding-left:220px;gap:34px}
+.row{display:flex;align-items:baseline;gap:50px;opacity:0}
+.row .big{font:400 150px "lab-mono";letter-spacing:-.05em;width:470px;line-height:1}
+.row .lbl{font-family:"lab-head";font-weight:700;font-stretch:78%;font-size:92px}
+/* s5 */
+#s5{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+#s5 .brand{display:flex;align-items:center;gap:30px}
+#s5 .brand svg{width:110px;height:110px}
+#s5 .wm{font-size:128px;letter-spacing:.06em}
+#s5 .tag{font-size:92px;text-align:center}
+#s5 .live{font-size:26px;margin-top:20px}
+</style></head>
+<body>
+<div class="grid"></div>
+
+<div class="layer" id="s1"><div class="lab mono">THE PROP FIRM PROBLEM</div><div class="head" id="h1"></div></div>
+
+<div class="layer" id="s2">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none"><path id="m1" d="M3 4.5h18" stroke="#6CF2A6" stroke-width="2.2" stroke-linecap="round"/><path id="m2" d="M3 20h18" stroke="#E8F4EC" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.6 2.6" opacity=".6"/><path id="m3" d="M3.5 16.5 8.5 12l3.5 2.6 6-7.6" stroke="#E8F4EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle id="m4" cx="19" cy="4.6" r="2.6" fill="#6CF2A6"/></svg><div class="head wm" id="wm"></div></div>
+  <div class="head tag" id="tg"><span class="w">Pass the test.</span> <span class="w acc">Trade the treasury.</span></div>
+</div>
+
+<div class="layer" id="s3">
+  <div class="cap mono" id="cap">10 SOL OF PAPER · REAL COINS · 7 DAYS</div>
+  <div id="card">
+    <div class="t"><b>Live desk</b><span class="live">LIVE</span></div>
+    <div class="bd">
+      <div class="who"><span class="av">YOU</span><div><b>Your challenge</b><small id="day">Day 1 of 7</small></div><span id="tag">On track</span></div>
+      <div class="nums"><div><div id="eq">10.00<small>SOL</small></div><div id="pnl">+0.0%</div></div><div class="k"><span>TO TARGET</span><b id="tt" class="acc">+2.00</b></div><div class="k"><span>ROOM TO FLOOR</span><b id="rf" class="red">1.00</b></div></div>
+      <div class="ch"><svg id="chart" viewBox="0 0 1190 330" preserveAspectRatio="none"></svg></div>
+      <div class="rail"><span class="lo"></span><span class="hi"><i id="fill"></i></span><span class="mk" id="mk"></span></div>
+      <div class="ends"><span class="red">FLOOR 9.00</span><span>START 10.00</span><span class="acc">TARGET 12.00</span></div>
+    </div>
+    <div id="stamp">PASSED</div>
+  </div>
+</div>
+
+<div class="layer" id="s4">
+  <div class="row" id="r1"><span class="big acc">+20%</span><span class="lbl">and you pass.</span></div>
+  <div class="row" id="r2"><span class="big red">−10%</span><span class="lbl">and you’re out.</span></div>
+  <div class="row" id="r3"><span class="big">$0</span><span class="lbl">test fee. Hold <span class="acc">$FUNDED</span>.</span></div>
+</div>
+
+<div class="layer" id="s5">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none"><path d="M3 4.5h18" stroke="#6CF2A6" stroke-width="2.2" stroke-linecap="round"/><path d="M3 20h18" stroke="#E8F4EC" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.6 2.6" opacity=".6"/><path d="M3.5 16.5 8.5 12l3.5 2.6 6-7.6" stroke="#E8F4EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="4.6" r="2.6" fill="#6CF2A6"/></svg><div class="head wm">FUNDED</div></div>
+  <div class="head tag">Pass the test.<br><span class="acc">Trade the treasury.</span></div>
+  <div class="live" id="endlive">LIVE · $FUNDED ON RAYDIUM LAUNCHLAB</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const inout = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+// scene windows (seconds)
+const S = { s1: [0, 2.9], s2: [2.9, 5.4], s3: [5.4, 12.2], s4: [12.2, 15.0], s5: [15.0, 18.0] };
+const DUR = 18.0;
+function vis(id, t, fin = .35, fout = .35){
+  const [a, b] = S[id], el = $(id);
+  const o = t < a || t > b ? 0 : Math.min(ease((t - a) / fin), id === "s5" ? 1 : ease((b - t) / fout));
+  el.style.opacity = o; return o;
+}
+// s1 words
+const H1 = ["Other", "prop", "firms", "charge", "you", "for", "the", "test."];
+$("h1").innerHTML = H1.map((w, i) => `<span class="w" data-i="${i}">${w}</span>`).join(" ").replace("<span class=\"w\" data-i=\"3\">", "<br><span class=\"w\" data-i=\"3\">");
+// equity path: day -> equity, deterministic
+const PTS = []; (function(){
+  const keys = [[0, 10], [.5, 10.18], [.9, 9.72], [1.4, 9.31], [1.8, 9.66], [2.3, 10.12], [2.8, 10.05], [3.3, 10.64], [3.8, 10.48], [4.3, 11.06], [4.8, 11.32], [5.2, 11.18], [5.6, 11.71], [5.95, 12.08]];
+  for (let i = 0; i <= 240; i++){
+    const d = 5.95 * i / 240; let k = 0; while (k < keys.length - 2 && keys[k + 1][0] < d) k++;
+    const [d0, v0] = keys[k], [d1, v1] = keys[k + 1], f = (d - d0) / (d1 - d0), s = f * f * (3 - 2 * f);
+    PTS.push([d, v0 + (v1 - v0) * s + Math.sin(i * 1.7) * .035 + Math.sin(i * .63) * .03]);
+  }
+  PTS[PTS.length - 1][1] = 12.08;
+})();
+const W = 1190, H = 330, TP = 40, BT = 36, LO = 8.6, HI = 12.4;
+const X = d => 18 + d / 7 * (W - 36), Y = v => TP + (HI - v) / (HI - LO) * (H - TP - BT);
+function chart(day, pulse){
+  const n = Math.max(1, Math.round(day / 5.95 * 240));
+  const pts = PTS.slice(0, n + 1), [ld, lv] = pts[pts.length - 1];
+  const P = pts.map(([d, v]) => `${X(d).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  let g = ""; for (let d = 0; d <= 7; d++) g += `<line x1="${X(d)}" x2="${X(d)}" y1="${TP - 12}" y2="${H - BT}" stroke="#15291E" stroke-width="1.5"/>` + (d < 7 ? `<text x="${X(d + .5)}" y="${H - 10}" text-anchor="middle" fill="${d < Math.ceil(day) ? "#7B9586" : "#4B6455"}" font-family="lab-mono" font-size="17">D${d + 1}</text>` : "");
+  const fw = 1.8 + pulse * 2.2, fo = .55 + pulse * .45;
+  return `${g}<rect x="${X(ld)}" y="${TP - 12}" width="${Math.max(0, X(7) - X(ld))}" height="${H - BT - TP + 12}" fill="#060D0A" opacity=".4"/>
+  <line x1="0" x2="${W}" y1="${Y(10)}" y2="${Y(10)}" stroke="#1F3B2C" stroke-width="1.5" stroke-dasharray="3 6"/>
+  <line x1="0" x2="${W}" y1="${Y(12)}" y2="${Y(12)}" stroke="#6CF2A6" stroke-width="2.4"/><text x="20" y="${Y(12) - 11}" fill="#6CF2A6" font-family="lab-mono" font-size="18" letter-spacing="1">TARGET +20% · 12.00 SOL</text>
+  <line x1="0" x2="${W}" y1="${Y(9)}" y2="${Y(9)}" stroke="#FF5D6C" stroke-width="${fw}" stroke-dasharray="10 7" opacity="${fo}"/><text x="20" y="${Y(9) + 25}" fill="#FF5D6C" font-family="lab-mono" font-size="18" letter-spacing="1" opacity="${.7 + pulse * .3}">FLOOR −10% · 9.00 SOL</text>
+  <polygon points="${X(0)},${Y(10)} ${P} ${X(ld)},${Y(10)}" fill="#6CF2A6" opacity=".08"/>
+  <polyline points="${P}" fill="none" stroke="#6CF2A6" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="${X(ld)}" x2="${X(ld)}" y1="${TP - 12}" y2="${H - BT}" stroke="#7B9586" stroke-width="1.5" stroke-dasharray="3 5"/>
+  <circle cx="${X(ld)}" cy="${Y(lv)}" r="14" fill="#6CF2A6" opacity=".2"/><circle cx="${X(ld)}" cy="${Y(lv)}" r="7" fill="#6CF2A6"/>`;
+}
+function eqAt(day){ const i = Math.min(240, Math.round(day / 5.95 * 240)); return PTS[i][1]; }
+const railP = v => clamp((v - 9) / 3) * 100;
+
+function render(t){
+  // s1: words rise in, then out
+  if (vis("s1", t)){
+    document.querySelectorAll("#h1 .w").forEach(w => { const i = +w.dataset.i, p = ease(seg(t, .1 + i * .09, .55 + i * .09)); w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 40}px)`; w.style.color = i >= 3 && t > 1.5 ? "" : ""; });
+    const last = document.querySelector('#h1 .w[data-i="7"]'); last.style.color = t > 1.35 ? "#FF5D6C" : "";
+  }
+  // s2: mark draws, wordmark types, tagline
+  if (vis("s2", t)){
+    const a = S.s2[0];
+    const m = ease(seg(t, a, a + .6));
+    $("m1").style.strokeDasharray = `${18 * m} 30`; $("m3").style.strokeDasharray = `${20 * ease(seg(t, a + .15, a + .75))} 40`;
+    $("m4").style.opacity = ease(seg(t, a + .6, a + .8)); $("m2").style.opacity = .6 * ease(seg(t, a + .2, a + .5));
+    const word = "FUNDED", k = Math.floor(clamp(seg(t, a + .25, a + .85)) * word.length + .001);
+    $("wm").textContent = word.slice(0, k) || " ";
+    $("tg").querySelectorAll(".w").forEach((w, i) => { const p = ease(seg(t, a + .95 + i * .35, a + 1.35 + i * .35)); w.style.opacity = p; w.style.transform = `translateY(${(1 - p) * 26}px)`; });
+  }
+  // s3: the challenge card
+  if (vis("s3", t)){
+    const a = S.s3[0];
+    const cardIn = ease(seg(t, a, a + .5));
+    $("card").style.transform = `translateY(${(1 - cardIn) * 50}px)`;
+    $("cap").style.opacity = ease(seg(t, a + .1, a + .5));
+    const day = 5.95 * inout(seg(t, a + .45, a + 5.2)); // curve runs ~4.75s
+    const v = eqAt(day), pnl = (v / 10 - 1) * 100;
+    const near = clamp(1 - (v - 9) / .55); // pulses as the curve nears the floor
+    const pulse = near * (.5 + .5 * Math.sin(t * 18));
+    $("chart").innerHTML = chart(Math.max(.02, day), pulse);
+    $("eq").innerHTML = `${v.toFixed(2)}<small>SOL</small>`;
+    $("pnl").textContent = `${pnl >= 0 ? "+" : "−"}${Math.abs(pnl).toFixed(1)}% · ${Math.round(clamp(pnl / 20) * 100)}% to target`;
+    $("pnl").style.color = pnl >= 0 ? "#6CF2A6" : "#FF5D6C";
+    $("tt").textContent = v >= 12 ? "done" : "+" + (12 - v).toFixed(2);
+    $("rf").textContent = Math.max(0, v - 9).toFixed(2);
+    $("day").textContent = `Day ${Math.max(1, Math.ceil(day))} of 7`;
+    const s = railP(10), m = railP(v);
+    $("fill").style.width = Math.max(0, (m - s) / (100 - s) * 100) + "%"; $("mk").style.left = `calc(${m}% - 1.5px)`;
+    const tg = $("tag");
+    if (v >= 12){ tg.textContent = "Passed"; tg.style.color = "#04120A"; tg.style.background = "#6CF2A6"; tg.style.borderColor = "#6CF2A6"; }
+    else if (v - 9 < .45){ tg.textContent = "Near the floor"; tg.style.color = "#FF5D6C"; tg.style.background = "transparent"; tg.style.borderColor = "rgba(255,93,108,.5)"; }
+    else if (v < 10){ tg.textContent = "Under water"; tg.style.color = "#AFC6B8"; tg.style.background = "transparent"; tg.style.borderColor = "#1F3B2C"; }
+    else { tg.textContent = "On track"; tg.style.color = "#6CF2A6"; tg.style.background = "transparent"; tg.style.borderColor = "rgba(108,242,166,.45)"; }
+    const st = seg(t, a + 5.25, a + 5.55), sp = ease(st);
+    $("stamp").style.opacity = sp; $("stamp").style.transform = `rotate(-8deg) scale(${1.6 - .6 * sp})`;
+  }
+  // s4: the rules
+  if (vis("s4", t)){
+    const a = S.s4[0];
+    ["r1", "r2", "r3"].forEach((id, i) => { const p = ease(seg(t, a + .1 + i * .45, a + .5 + i * .45)); $(id).style.opacity = p; $(id).style.transform = `translateX(${(1 - p) * -60}px)`; });
+  }
+  // s5: end card
+  if (vis("s5", t, .45)){
+    const a = S.s5[0], p = ease(seg(t, a + .2, a + .8));
+    $("endlive").style.opacity = p;
+  }
+}
+window.render = render; window.DUR = DUR; window.SCENES = S;
+render(0);
+</script>
+</body></html>
