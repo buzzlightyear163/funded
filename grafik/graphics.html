@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!--@fonts-->
+<style>
+[data-theme=desk]{--bg:#060D0A;--panel:#0B1611;--panel-2:#08110D;--line:#15291E;--line-2:#1F3B2C;--ink:#E8F4EC;--ink-2:#AFC6B8;--ink-3:#7B9586;--faint:#4B6455;--accent:#6CF2A6;--accent-ink:#04120A;--up:#6CF2A6;--down:#FF5D6C}
+body{margin:0;background:#222}
+.art{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"lab-body",sans-serif;margin:0 0 40px}
+.head{font-family:"lab-head",sans-serif;font-weight:700;font-stretch:78%;letter-spacing:-.012em;line-height:.98}
+.mono{font-family:"lab-mono",monospace}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:50px 50px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 72% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 72% 50%,#000 20%,transparent 75%)}
+.acc{color:var(--accent)}
+.dotlive{display:inline-flex;align-items:center;gap:10px;font-family:"lab-mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.dotlive::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--up);box-shadow:0 0 0 .3em color-mix(in srgb,var(--up) 22%,transparent)}
+.card{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .t{display:flex;justify-content:space-between;align-items:center;padding:0 22px;height:54px;border-bottom:1px solid var(--line)}
+.card .t b{font-family:"lab-head",sans-serif;font-weight:700;font-stretch:78%;font-size:22px}
+.card .bd{padding:18px 22px 20px;display:flex;flex-direction:column;gap:14px}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel-2);display:grid;place-items:center;font:500 11px "lab-mono",monospace;color:var(--accent)}
+.who b{font:500 16px "lab-mono",monospace}.who small{display:block;font-size:13px;color:var(--ink-3)}
+.tag{margin-left:auto;font:11px "lab-mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:99px;padding:4px 10px}
+.nums{display:flex;align-items:flex-end;gap:22px}
+.eq{font:400 54px "lab-mono",monospace;letter-spacing:-.04em;line-height:1}.eq small{font-size:20px;color:var(--ink-3);margin-left:6px;letter-spacing:0}
+.k{display:flex;flex-direction:column;gap:4px;padding-left:16px;border-left:1px solid var(--line)}
+.k span{font:10.5px "lab-mono",monospace;letter-spacing:.08em;color:var(--ink-3)}.k b{font:400 21px "lab-mono",monospace}
+.ch{border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}
+.ch svg{display:block;width:100%}
+.rail{position:relative;height:12px;display:flex;gap:2px}
+.rail .lo{width:33.3%;border-radius:6px 0 0 6px;background:rgba(255,93,108,.14);border:1px solid rgba(255,93,108,.45)}
+.rail .hi{flex:1;border-radius:0 6px 6px 0;background:rgba(108,242,166,.12);border:1px solid rgba(108,242,166,.3);position:relative;overflow:hidden}
+.rail .hi i{position:absolute;left:0;top:0;bottom:0;width:71%;background:var(--accent)}
+.ends{display:flex;justify-content:space-between;font:11px "lab-mono",monospace;letter-spacing:.04em;color:var(--ink-3)}
+.mark svg{width:100%;height:100%;display:block}
+</style></head>
+<body>
+<div class="art" id="pfp" style="width:1000px;height:1000px;display:grid;place-items:center"><div class="mark" id="pfp-mark" style="width:560px;height:560px"></div></div>
+<div class="art" id="banner" style="width:1500px;height:500px">
+  <div class="grid"></div>
+  <div class="head" id="bn-name" style="position:absolute;left:84px;top:62px;font-size:30px;letter-spacing:.12em"></div>
+  <div class="head" id="bn-h" style="position:absolute;left:84px;top:116px;width:660px;font-size:74px"></div>
+  <div class="mono" id="bn-sub" style="position:absolute;left:86px;top:292px;width:640px;font-size:16px;line-height:1.5;color:var(--ink-3);letter-spacing:.01em"></div>
+  <div class="card" id="bn-ui" style="left:850px;top:44px;width:580px"></div>
+</div>
+<div class="art" id="launch" style="width:1600px;height:900px">
+  <div class="grid"></div>
+  <div style="position:absolute;left:96px;top:92px;display:flex;align-items:center;gap:18px"><div class="mark" id="ln-mark" style="width:64px;height:64px"></div><div class="head" id="ln-name" style="font-size:36px;letter-spacing:.12em"></div></div>
+  <div style="position:absolute;left:96px;top:0;bottom:0;width:740px;display:flex;flex-direction:column;justify-content:center;gap:34px"><div class="head" id="ln-h" style="font-size:112px"></div><div id="ln-sub" style="width:660px;font-size:26px;line-height:1.45;color:var(--ink-2)"></div></div>
+  <div class="dotlive" id="ln-live" style="position:absolute;left:98px;bottom:92px;font-size:20px"></div>
+  <div class="card" id="ln-ui" style="left:880px;top:120px;width:640px"></div>
+</div>
+<div class="art" id="og" style="width:1200px;height:630px">
+  <div class="grid"></div>
+  <div style="position:absolute;left:72px;top:68px;display:flex;align-items:center;gap:14px"><div class="mark" id="og-mark" style="width:48px;height:48px"></div><div class="head" id="og-name" style="font-size:28px;letter-spacing:.12em"></div></div>
+  <div class="head" id="og-h" style="position:absolute;left:72px;top:178px;width:560px;font-size:84px"></div>
+  <div class="mono" id="og-dom" style="position:absolute;left:74px;bottom:66px;font-size:18px;color:var(--ink-3)"></div>
+  <div class="card" id="og-ui" style="left:660px;top:96px;width:490px"></div>
+</div>
+<div class="art" id="fav" style="width:180px;height:180px;display:grid;place-items:center"><div class="mark" id="fav-mark" style="width:124px;height:124px"></div></div>
+<script>
+const cfg = window.CFG;
+document.querySelectorAll(".art").forEach(a => a.dataset.theme = "desk");
+const hl = (s, w) => w ? s.replace(w, `<span class="acc">${w}</span>`) : s;
+function chart(W, H){
+  const S = 10, T = 12, F = 9, lo = F - .45, hi = T + .45, top = 22, bot = 22;
+  const y = v => top + (hi - v) / (hi - lo) * (H - top - bot), x = d => 8 + d / 7 * (W - 16);
+  const eq = [[0, 10], [.3, 10.14], [.6, 9.86], [.9, 9.63], [1.2, 9.92], [1.5, 10.35], [1.8, 10.22], [2.1, 10.71], [2.4, 10.58], [2.7, 11.02], [3, 11.31], [3.3, 11.16], [3.6, 11.42]];
+  const P = eq.map(([d, v]) => `${x(d)},${y(v)}`).join(" ");
+  let g = ""; for (let d = 0; d <= 7; d++) g += `<line x1="${x(d)}" x2="${x(d)}" y1="${top - 6}" y2="${H - bot}" stroke="#15291E"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}">${g}<rect x="${x(3.6)}" y="${top - 6}" width="${x(7) - x(3.6)}" height="${H - bot - top + 6}" fill="#060D0A" opacity=".4"/>
+  <line x1="0" x2="${W}" y1="${y(S)}" y2="${y(S)}" stroke="#1F3B2C" stroke-dasharray="2 4"/>
+  <line x1="0" x2="${W}" y1="${y(T)}" y2="${y(T)}" stroke="#6CF2A6" stroke-width="1.6"/><text x="12" y="${y(T) - 7}" fill="#6CF2A6" font-family="lab-mono" font-size="11">TARGET +20% · 12.00 SOL</text>
+  <line x1="0" x2="${W}" y1="${y(F)}" y2="${y(F)}" stroke="#FF5D6C" stroke-width="1.6" stroke-dasharray="6 4"/><text x="12" y="${y(F) + 16}" fill="#FF5D6C" font-family="lab-mono" font-size="11">FLOOR −10% · 9.00 SOL</text>
+  <polygon points="${x(0)},${y(S)} ${P} ${x(3.6)},${y(S)}" fill="#6CF2A6" opacity=".08"/><polyline points="${P}" fill="none" stroke="#6CF2A6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${x(3.6)}" cy="${y(11.42)}" r="8" fill="#6CF2A6" opacity=".2"/><circle cx="${x(3.6)}" cy="${y(11.42)}" r="4.2" fill="#6CF2A6"/></svg>`;
+}
+function card(W, H){
+  return `<div class="t"><b>Live desk</b><span class="dotlive" style="font-size:12px">Live</span></div><div class="bd">
+    <div class="who"><span class="av">9W</span><div><b>9wQe…4kTr</b><small>Day 4 of 7 · 14 trades</small></div><span class="tag">On track</span></div>
+    <div class="nums"><div class="eq">11.42<small>SOL</small></div><div class="k"><span>TO TARGET</span><b style="color:var(--up)">+0.58</b></div><div class="k"><span>ROOM TO FLOOR</span><b style="color:var(--down)">2.42</b></div></div>
+    <div class="ch">${chart(W - 46, H)}</div>
+    <div class="rail"><span class="lo"></span><span class="hi"><i></i></span></div>
+    <div class="ends"><span style="color:var(--down)">FLOOR 9.00</span><span>START 10.00</span><span style="color:var(--accent)">TARGET 12.00</span></div></div>`;
+}
+document.getElementById("pfp").style.background = cfg.pfp === "accent" ? "var(--accent)" : "var(--bg)";
+document.getElementById("pfp-mark").innerHTML = cfg.pfp === "accent" ? cfg.mark_on_accent : cfg.mark;
+["ln-mark", "og-mark"].forEach(id => document.getElementById(id).innerHTML = cfg.mark);
+document.getElementById("fav").style.background = "var(--accent)";
+document.getElementById("fav-mark").innerHTML = cfg.mark_on_accent;
+["bn-name", "ln-name", "og-name"].forEach(id => document.getElementById(id).textContent = cfg.name);
+["bn-h", "ln-h", "og-h"].forEach(id => document.getElementById(id).innerHTML = hl(cfg.tagline, cfg.accent));
+document.getElementById("bn-sub").textContent = cfg.banner_sub;
+document.getElementById("ln-sub").textContent = cfg.sub;
+document.getElementById("ln-live").textContent = `Live · $${cfg.ticker} on ${cfg.platform}`;
+document.getElementById("og-dom").textContent = cfg.domain || "";
+document.getElementById("bn-ui").innerHTML = card(580, 170);
+document.getElementById("ln-ui").innerHTML = card(640, 250);
+document.getElementById("og-ui").innerHTML = card(490, 150);
+</script>
+</body></html>

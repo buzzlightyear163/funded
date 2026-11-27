@@ -1,0 +1,15 @@
+{
+ "name": "FUNDED",
+ "ticker": "FUNDED",
+ "tagline": "Pass the test. Trade the treasury.",
+ "accent": "Trade the treasury.",
+ "sub": "A prop desk for memecoins. Pass a 7-day paper challenge on real LaunchLab coins and trade a wallet funded by the $FUNDED treasury.",
+ "banner_sub": "7-day challenge · 10 SOL paper · +20% passes · −10% fails",
+ "domain": "",
+ "platform": "Raydium LaunchLab",
+ "theme": "desk",
+ "type": "desk",
+ "pfp": "dark",
+ "mark": "<svg viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M3 4.5h18\" stroke=\"#6CF2A6\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M3 20h18\" stroke=\"#E8F4EC\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"1.6 2.6\" opacity=\".6\"/><path d=\"M3.5 16.5 8.5 12l3.5 2.6 6-7.6\" stroke=\"#E8F4EC\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"19\" cy=\"4.6\" r=\"2.6\" fill=\"#6CF2A6\"/></svg>",
+ "mark_on_accent": "<svg viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M3 4.5h18\" stroke=\"#04120A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M3 20h18\" stroke=\"#04120A\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"1.6 2.6\" opacity=\".55\"/><path d=\"M3.5 16.5 8.5 12l3.5 2.6 6-7.6\" stroke=\"#04120A\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"19\" cy=\"4.6\" r=\"2.6\" fill=\"#04120A\"/></svg>"
+}

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="desk" data-type="desk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUNDED · Pass the test. Trade the treasury.</title>
+<meta name="description" content="A prop desk for memecoins. Pass a 7-day paper challenge on real Raydium LaunchLab coins and trade a wallet funded by the $FUNDED treasury.">
+<meta name="theme-color" content="#060D0A">
+<meta property="og:title" content="FUNDED · Pass the test. Trade the treasury.">
+<meta property="og:description" content="A prop desk for memecoins. Pass a 7-day paper challenge on real Raydium LaunchLab coins and trade a wallet funded by the $FUNDED treasury.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/og.png">
+<link rel="icon" href="/fav.png"><link rel="apple-touch-icon" href="/fav.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"lab-head";src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}@font-face{font-family:"lab-body";src:url("fonts/hanken-grotesk.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"lab-mono";src:url("fonts/jetbrains-mono.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}</style>
+<style>/* labkit · shared style for LaunchLab coin sites. Theme: <html data-theme="ice|frost|polar">. Type: data-type="geist|bricolage|syne" (fonts are written by build.py). */
+:root,[data-theme=ice]{
+  --bg:#060B14;--panel:#0D1626;--panel-2:#0A1322;--line:#16294A;--line-2:#1F3A62;
+  --ink:#EAF3FF;--ink-2:#B3C3DB;--ink-3:#7F93B3;--faint:#4B5F82;
+  --accent:#9FD8FF;--accent-ink:#060B14;--accent-hi:#B8E3FF;--accent-dim:rgba(159,216,255,.14);
+  --data:#9FD8FF;--up:#4FE0A4;--down:#FF6B8B;--top:rgba(6,11,20,.94);
+  color-scheme:dark;
+}
+[data-theme=frost]{
+  --bg:#EAF3FF;--panel:#F7FAFF;--panel-2:#DFEBFA;--line:#C9DCF2;--line-2:#AFCBEE;
+  --ink:#060B14;--ink-2:#2C3F5E;--ink-3:#5A6E8F;--faint:#8EA2C2;
+  --accent:#2A82C8;--accent-ink:#FFFFFF;--accent-hi:#3C91D4;--accent-dim:rgba(42,130,200,.12);
+  --data:#2A82C8;--up:#138A5E;--down:#D9405F;--top:rgba(234,243,255,.94);
+  color-scheme:light;
+}
+[data-theme=polar]{
+  --bg:#05070B;--panel:#0C1017;--panel-2:#090C12;--line:#1A202B;--line-2:#283141;
+  --ink:#F2F5FA;--ink-2:#B7BFCC;--ink-3:#7D8696;--faint:#4A5262;
+  --accent:#F2F5FA;--accent-ink:#05070B;--accent-hi:#FFFFFF;--accent-dim:rgba(242,245,250,.10);
+  --data:#9FD8FF;--up:#4FE0A4;--down:#FF6B8B;--top:rgba(5,7,11,.94);
+  color-scheme:dark;
+}
+:root{--head:"lab-head",ui-sans-serif,system-ui,sans-serif;--sans:"lab-body",ui-sans-serif,system-ui,sans-serif;--mono:"lab-mono",ui-monospace,"SF Mono",Menlo,monospace;--r:10px;--max:1240px;--gut:clamp(16px,3.2vw,32px)}
+[data-type=geist]{--h-w:600;--h-ls:-.04em}
+[data-type=bricolage]{--h-w:700;--h-ls:-.03em}
+[data-type=syne]{--h-w:700;--h-ls:-.025em}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:var(--h-w,600);letter-spacing:var(--h-ls,-.035em);text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:1.5px solid var(--accent);outline-offset:2px}
+section{scroll-margin-top:76px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-3)}
+.up{color:var(--up)}.down{color:var(--down)}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.big-num{font-family:var(--mono);letter-spacing:-.03em;line-height:1}
+
+/* buttons, chips, status */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line-2);background:transparent;font-size:14px;font-weight:500;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
+.btn.sm{height:34px;padding:0 12px;font-size:13px}
+.btn.off,.btn[disabled]{opacity:.5;pointer-events:none}
+.btn svg{width:15px;height:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px 0 3px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);font-family:var(--mono);font-size:11.5px;color:var(--ink-2);white-space:nowrap;max-width:100%}
+.chip .av{width:18px;height:18px;font-size:7.5px}
+.chip.plain{padding:0 9px}
+button.chip:hover{border-color:var(--line-2);color:var(--ink)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tag.up{color:var(--up);border-color:color-mix(in srgb,var(--up) 35%,transparent)}
+.tag.down{color:var(--down);border-color:color-mix(in srgb,var(--down) 35%,transparent)}
+.tag.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
+.dot.live{color:var(--ink-2)}.dot.live::before{background:var(--up);box-shadow:0 0 0 3px color-mix(in srgb,var(--up) 18%,transparent)}
+.dot.off::before{background:var(--down)}
+.av{position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--accent)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av.sq{border-radius:8px}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--data);border-radius:4px;min-width:2px}
+.toast{position:absolute;right:0;top:calc(100% + 8px);width:280px;padding:12px 14px;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);font-size:13px;color:var(--ink-2);z-index:60}
+.wallet{position:relative}
+
+/* tabs + search */
+.tabs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2)}
+.tabs button{height:30px;padding:0 12px;border:0;border-radius:7px;background:transparent;font-size:13.5px;color:var(--ink-3);white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;height:38px;padding:0 6px 0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2)}
+.search:focus-within{border-color:var(--accent)}
+.search>svg{flex:none;width:15px;height:15px;color:var(--ink-3)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:var(--mono);font-size:13px}
+.search input::placeholder{color:var(--ink-3)}
+
+/* data table: set --cols on .tbl */
+.tbl{overflow:hidden}
+.tbl-bar{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tbl-note{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-3);flex-wrap:wrap}
+.thead,.trow{display:grid;grid-template-columns:var(--cols,minmax(0,2fr) repeat(4,minmax(0,1fr)));gap:14px;align-items:center;padding:0 16px}
+.thead{height:36px;border-bottom:1px solid var(--line)}
+.thead span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.thead span.r,.trow .r{text-align:right;justify-content:flex-end}
+.trow{min-height:60px;border-bottom:1px solid var(--line);transition:background .12s}
+.trow:last-child{border-bottom:0}
+.trow.act{cursor:pointer}.trow.act:hover{background:var(--panel-2)}
+.coin{display:flex;align-items:center;gap:11px;min-width:0}
+.coin .nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.coin b{font-weight:500;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coin small{font-family:var(--mono);font-size:12px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.n small{display:block;font-size:11px;color:var(--ink-3)}
+.prog{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.prog .bar{flex:1;max-width:120px}
+.prog .pc{font-family:var(--mono);font-size:12.5px;min-width:42px;text-align:right}
+.empty{padding:36px 16px;text-align:center;color:var(--ink-2)}
+.empty b{display:block;font-weight:500;color:var(--ink);font-size:16px;margin-bottom:4px}
+.more{display:flex;justify-content:center;padding:12px;border-top:1px solid var(--line)}
+
+/* ranked list */
+.rank{display:flex;flex-direction:column}
+.rk{display:grid;grid-template-columns:28px auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.rk:last-child{border-bottom:0}
+.rk>.i{font-family:var(--mono);font-size:13px;color:var(--ink-3);text-align:right}
+.rk .nm{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.rk .nm b{font-family:var(--mono);font-weight:500;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .nm small{font-size:12px;color:var(--ink-3)}
+.rk .v{font-family:var(--mono);font-size:14px;text-align:right}
+.rk.act{cursor:pointer}.rk.act:hover{background:var(--panel-2)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.stat{padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font-family:var(--mono);font-weight:400;font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat small{font-size:12.5px;color:var(--ink-3)}
+
+/* token row: CA + copy + buy */
+.carow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px}
+.carow .ca{flex:1;min-width:0;font-family:var(--mono);font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.carow .ca.has{color:var(--ink)}
+
+/* section heads */
+.sec{padding:84px 0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+.head h2{font-size:clamp(28px,3.2vw,40px);line-height:1.05}
+.head p{margin-top:8px;color:var(--ink-2);max-width:34rem}
+
+/* steps */
+.steps{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.steps>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps .k{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:2px}
+.steps b{font-weight:500}
+.steps p{grid-column:2;font-size:14px;color:var(--ink-2)}
+
+/* receipt / fee split */
+.receipt{padding:6px 0}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px dashed var(--line-2)}
+.rh b{font-weight:500}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 20px;align-items:baseline}
+.rl span{font-size:14px;color:var(--ink-2)}
+.rl em{font-style:normal;font-family:var(--mono);font-size:13.5px;text-align:right;white-space:nowrap}
+.rl small{grid-column:1/-1;font-size:12px;color:var(--ink-3)}
+.rl.tot{border-top:1px dashed var(--line-2);margin-top:6px;padding-top:14px}
+.rl.tot span{color:var(--ink);font-weight:500}
+.rl.tot em{color:var(--accent);font-size:15px}
+.rf{padding:12px 20px 10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}
+.split{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 20px 4px}
+.split i{display:block;height:100%}
+
+/* key-value list */
+.specs{padding:6px 0;margin:0}
+.specs>div{display:flex;justify-content:space-between;gap:16px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.specs>div:last-child{border-bottom:0}
+.specs dt{color:var(--ink-2)}
+.specs dd{margin:0;font-family:var(--mono);font-size:13px;text-align:right}
+
+/* check box: paste input + verdict */
+.check{display:flex;gap:10px;padding:8px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel)}
+.check:focus-within{border-color:var(--accent)}
+.check input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;padding:0 12px;font-family:var(--mono);font-size:14px}
+.check input::placeholder{color:var(--ink-3)}
+.check .btn{height:48px}
+.tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.verdict{padding:20px;display:flex;flex-direction:column;gap:14px}
+.verdict .vt{font-family:var(--head);font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:var(--h-ls)}
+
+/* form */
+.form{padding:22px;display:flex;flex-direction:column;gap:16px}
+.form label{display:flex;flex-direction:column;gap:7px;min-width:0}
+.form .lt{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-2)}
+.form .lt small{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.form input[type=text]{height:44px;width:100%;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);outline:0;font-size:14px}
+.form input.mono{font-family:var(--mono);font-size:13px}
+.form input[type=text]:focus{border-color:var(--accent)}
+.form input::placeholder{color:var(--ink-3)}
+.form .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.err{font-size:13px;color:var(--down)}
+.note{font-size:13px;color:var(--ink-3)}
+
+/* docs grid */
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.dgrid article{padding:20px 22px}
+.dgrid h3{font-size:17px;letter-spacing:-.015em;margin-bottom:8px}
+.dgrid p{font-size:14px;color:var(--ink-2)}
+
+/* footer */
+.brand svg{width:22px;height:22px;flex:none}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;padding:40px 0 28px}
+.foot p{margin-top:12px;font-size:13.5px;color:var(--ink-3);max-width:22rem}
+.foot h4{margin:0 0 12px;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--ink-2)}
+.foot a:hover{color:var(--ink)}
+.risk{border-top:1px solid var(--line);padding:16px 0 30px;font-size:12.5px;color:var(--ink-3)}
+
+@media (max-width:1000px){
+  .foot{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot>div:first-child{grid-column:1/-1}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .tbl-bar{padding:10px}
+  .tabs{width:100%;overflow-x:auto}
+  .tabs button{flex:1;padding:0 8px;font-size:13px}
+  .search{min-width:0;width:100%}
+  .thead{display:none}
+  .trow{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 14px}
+  .trow>.hm{display:none}
+  .trow>.full{grid-column:1/-1;justify-content:flex-start}
+  .trow>.full .bar{max-width:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:16px}
+  .stat:nth-child(odd){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .sec{padding-top:64px}
+  .form .two{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .check{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+/* layout: board (from SCOUT) — app with a sidebar, one live panel fills the first screen, lists below */
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px 18px;border-right:1px solid var(--line)}
+.side .brand{display:flex;align-items:center;gap:10px;padding:2px 10px 26px;font-family:var(--head);font-weight:700;font-size:21px;letter-spacing:-.01em;line-height:1}
+.side .brand svg{width:22px;height:22px}
+.sbtn{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;margin-bottom:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink-3);font-size:13.5px;width:100%}
+.sbtn:hover{border-color:var(--line-2);color:var(--ink)}
+.sbtn kbd{margin-left:auto;font-family:var(--mono);font-size:10px;border:1px solid var(--line-2);border-radius:5px;padding:1px 6px}
+.snav{display:flex;flex-direction:column;gap:2px}
+.snav a{display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border:1px solid transparent;border-radius:8px;color:var(--ink-3);font-size:14px;font-weight:500}
+.snav a:hover{color:var(--ink)}
+.snav a.on{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.snav a.on svg{color:var(--accent)}
+.snav svg{width:16px;height:16px;flex:none}
+.snav .badge{margin-left:auto;min-width:20px;text-align:center;font-family:var(--mono);font-size:10px;line-height:18px;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.ssep{height:1px;background:var(--line);margin:12px 10px}
+.sfoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.rule{border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 13px;margin-bottom:6px}
+.rule .label{display:block;font-size:9.5px;color:var(--faint);margin-bottom:6px}
+.rule p{font-size:12.5px;line-height:1.45;color:var(--ink-3)}
+.sca{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.sca:hover{border-color:var(--line-2)}
+.sca .k,.sca em{font-family:var(--mono);font-size:9.5px;font-style:normal;letter-spacing:.06em;color:var(--ink-3)}
+.sca code{flex:1;text-align:left;font-family:var(--mono);font-size:11.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sca em{color:var(--accent)}
+.sfoot .btn{width:100%;height:40px;font-weight:600}
+.main{min-width:0;padding:0 28px}
+.live{min-height:100vh;display:flex;flex-direction:column;padding:26px 0 24px}
+.mtop{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:20px}
+.mtop h1{font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.mtop p{margin-top:8px;color:var(--ink-3);font-size:15px}
+.status{display:flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--mono);font-size:11px;color:var(--ink-3);padding-bottom:4px}
+.panel{flex:1;min-height:560px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ph{min-height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ph h2{font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.ph .sub{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-left:14px}
+.counter{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.counter b{color:var(--ink);font-weight:500}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.col{display:flex;flex-direction:column;min-height:0;padding:0 20px 12px}
+.col+.col{border-left:1px solid var(--line)}
+.chead{height:38px;flex:none;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.col .rk{padding:9px 0;grid-template-columns:24px auto minmax(0,1fr) auto}
+.pf{min-height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);flex-wrap:wrap}
+.main .sec{padding-top:72px}
+.main footer{margin-top:96px;border-top:1px solid var(--line)}
+@media (max-width:1100px){.stage{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}.panel{min-height:0}}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:sticky;z-index:40;height:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);background:var(--top)}
+  .side .brand{padding:0;margin-right:auto;font-size:18px}
+  .sbtn,.snav,.ssep,.rule,.sca{display:none}
+  .sfoot{margin:0;flex-direction:row}
+  .sfoot .btn{width:auto;height:34px;padding:0 12px;font-size:13px}
+  .main{padding:0 16px}.live{min-height:0;padding-top:20px}
+  .mtop{flex-direction:column;align-items:flex-start;gap:10px}.mtop h1{font-size:26px}
+  .ph .sub{display:none}
+}
+</style>
+<style>
+/* ===== FUNDED: own theme "desk" (trading-desk green) + own type set (Archivo condensed / Hanken Grotesk / JetBrains Mono) ===== */
+[data-theme=desk]{
+  --bg:#060D0A;--panel:#0B1611;--panel-2:#08110D;--line:#15291E;--line-2:#1F3B2C;
+  --ink:#E8F4EC;--ink-2:#AFC6B8;--ink-3:#7B9586;--faint:#4B6455;
+  --accent:#6CF2A6;--accent-ink:#04120A;--accent-hi:#92F7BE;--accent-dim:rgba(108,242,166,.12);
+  --data:#6CF2A6;--up:#6CF2A6;--down:#FF5D6C;--top:rgba(6,13,10,.94);
+  --down-dim:rgba(255,93,108,.12);
+  color-scheme:dark;
+}
+[data-type=desk]{--h-w:700;--h-ls:-.012em}
+[data-type=desk] h1,[data-type=desk] h2,[data-type=desk] h3,[data-type=desk] .brand,[data-type=desk] .head-c{font-stretch:78%}
+.side .brand{letter-spacing:.06em;font-size:22px}
+.mtop h1{font-size:40px;line-height:1.02;letter-spacing:-.005em}
+.mtop p{max-width:44rem}
+@media (min-width:1101px){.stage{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}}
+
+/* the challenge card: the signature */
+.chal{display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
+.ch-top{display:flex;align-items:center;gap:10px;min-width:0}
+.ch-top .who{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ch-top .who b{font-family:var(--mono);font-weight:500;font-size:14px}
+.ch-top .who small{font-size:12px;color:var(--ink-3)}
+.ch-top .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.ch-nums{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.ch-nums .eq{font-family:var(--mono);font-size:44px;letter-spacing:-.04em;line-height:1}
+.ch-nums .eq small{font-size:18px;color:var(--ink-3);letter-spacing:0;margin-left:6px}
+.ch-nums .pn{font-family:var(--mono);font-size:14px;margin-top:6px}
+.ch-nums .k{display:flex;flex-direction:column;gap:5px;padding-left:12px;border-left:1px solid var(--line)}
+.ch-nums .k b{font-family:var(--mono);font-weight:400;font-size:19px;letter-spacing:-.02em}
+.chart{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);overflow:hidden}
+.chart svg{display:block;width:100%}
+.rail{position:relative;padding:16px 0 0}
+.rail .tr{position:relative;height:12px;border-radius:6px;display:flex;overflow:hidden;gap:2px}
+.rail .tr .lo{background:var(--down-dim);border:1px solid color-mix(in srgb,var(--down) 40%,transparent);border-radius:6px 0 0 6px}
+.rail .tr .hi{position:relative;flex:1;background:var(--accent-dim);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:0 6px 6px 0;overflow:hidden}
+.rail .tr .hi i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.rail .mk{position:absolute;top:11px;width:2px;height:22px;background:var(--ink);transform:translateX(-1px)}
+.rail .mk::after{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font-family:var(--mono);font-size:10.5px;color:var(--ink);white-space:nowrap;background:var(--panel);padding:0 4px}
+.rail .ends{display:flex;justify-content:space-between;margin-top:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-3)}
+.rail .ends .f{color:var(--down)}.rail .ends .t{color:var(--accent)}
+.rail .ends .s{position:absolute;transform:translateX(-50%)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips div{border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.chips span{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips b{font-family:var(--mono);font-weight:400;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chips b i{width:6px;height:6px;border-radius:50%;background:var(--up);flex:none}
+.chips b i.no{background:var(--down)}
+.pos{display:flex;flex-direction:column}
+.pos .pr{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px 64px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
+.pos .pr .coin{gap:8px}.pos .pr .av{width:22px;height:22px;font-size:8px}
+.pos .pr span{text-align:right}
+
+/* right column: leaderboard + verdicts + start */
+.lb .lr{display:grid;grid-template-columns:20px auto minmax(0,1fr) 92px 60px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lb .lr:last-child{border-bottom:0}
+.lb .i{font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:right}
+.lb .nm{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.lb .nm b{font-family:var(--mono);font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .nm small{font-size:11.5px;color:var(--ink-3)}
+.lb .v{font-family:var(--mono);font-size:13.5px;text-align:right}
+.mini{position:relative;height:6px;border-radius:4px;display:flex;gap:2px}
+.mini .lo{width:33.3%;background:var(--down-dim);border-radius:4px 0 0 4px}
+.mini .hi{flex:1;background:var(--line);border-radius:0 4px 4px 0;position:relative;overflow:hidden}
+.mini .hi i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.mini .m{position:absolute;top:-3px;width:2px;height:12px;background:var(--ink)}
+.vd .vr{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.vd .vr:last-child{border-bottom:0}
+.vd .vr b{font-family:var(--mono);font-weight:500;font-size:12.5px}
+.vd .vr small{display:block;font-size:11.5px;color:var(--ink-3)}
+.vd .vr em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.vd .tag{text-align:center}
+.start{margin-top:auto;border:1px solid var(--line-2);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--panel-2)}
+.start ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.start li{font-size:12px;color:var(--ink-2);line-height:1.35}
+.start li b{display:block;font-family:var(--mono);font-weight:400;font-size:10px;color:var(--accent);letter-spacing:.06em;margin-bottom:2px}
+.start .btn{width:100%}
+.ex{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);border:1px dashed var(--line-2);border-radius:999px;padding:2px 8px;white-space:nowrap}
+@media (max-width:1100px){.start{margin-top:14px}}
+@media (max-width:860px){.mtop h1{font-size:30px}}
+@media (max-width:560px){
+  .ch-nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ch-nums>div:first-child{grid-column:1/-1}
+  .ch-nums .k:nth-child(2){padding-left:0;border-left:0}
+  .ch-nums .eq{font-size:38px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pos .pr{grid-template-columns:minmax(0,1fr) 62px 58px}
+  .pos .pr .hm{display:none}
+  .lb .lr{grid-template-columns:18px auto minmax(0,1fr) 54px}
+  .lb .mini{display:none}
+  .start ol{grid-template-columns:minmax(0,1fr)}
+  .col{padding:0 14px 12px}
+  .ph{padding:10px 14px}
+}
+
+/* ===== below the fold ===== */
+.term{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.term>.card{padding:18px 20px}
+.gate{padding:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.gate h3{font-size:28px;line-height:1.05;margin-bottom:10px}
+.gate p{color:var(--ink-2);font-size:15px}
+.gate .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.gate .specs{border:1px solid var(--line);border-radius:var(--r)}
+.ok{color:var(--up)}.no{color:var(--down)}
+.tbox{display:flex;flex-direction:column;gap:14px}
+.tbox h3{font-size:20px}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
+.picks button{cursor:pointer}
+.sel{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);min-width:0}
+.sel .nm{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.sel .nm b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel .nm small{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.sel .px{margin-left:auto;text-align:right;font-family:var(--mono);font-size:13px;white-space:nowrap}
+.sel .px small{display:block;color:var(--ink-3);font-size:11px}
+.amt{display:flex;gap:8px;align-items:center}
+.amt .in{flex:1;display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel-2)}
+.amt .in:focus-within{border-color:var(--accent)}
+.amt input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:var(--mono);font-size:18px}
+.amt .in span{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.qk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.qk button{height:32px;border:1px solid var(--line);border-radius:8px;background:transparent;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.qk button:hover{border-color:var(--accent);color:var(--ink)}
+.est{border:1px solid var(--line);border-radius:var(--r)}
+.est>div{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.est>div:last-child{border-bottom:0}
+.est dt{color:var(--ink-3)}.est dd{margin:0;font-family:var(--mono);font-size:12.5px;text-align:right}
+.msg{font-size:13px;padding:10px 12px;border-radius:var(--r);border:1px solid var(--line)}
+.msg.bad{color:var(--down);border-color:color-mix(in srgb,var(--down) 40%,transparent);background:var(--down-dim)}
+.msg.good{color:var(--up);border-color:color-mix(in srgb,var(--up) 35%,transparent);background:var(--accent-dim)}
+.plist .pr2{display:grid;grid-template-columns:minmax(0,1.4fr) 70px 78px 64px auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
+.plist .pr2 .coin{gap:8px}.plist .pr2 .av{width:24px;height:24px;font-size:8px}
+.plist .pr2>span{text-align:right}
+.plist .pr2 .bt{display:flex;gap:6px;justify-content:flex-end}
+.hist .hr{display:grid;grid-template-columns:44px 46px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px}
+.hist .hr span:last-child{text-align:right;min-width:58px}
+.side-b{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:center;border-radius:5px;padding:2px 0;border:1px solid var(--line-2)}
+.side-b.b{color:var(--up);border-color:color-mix(in srgb,var(--up) 40%,transparent)}
+.side-b.s{color:var(--down);border-color:color-mix(in srgb,var(--down) 40%,transparent)}
+.vban{padding:22px;display:flex;flex-direction:column;gap:10px}
+.vban .vt{font-family:var(--head);font-weight:700;font-stretch:78%;font-size:clamp(40px,5vw,64px);line-height:.95}
+.vban.pass .vt{color:var(--accent)}.vban.fail .vt{color:var(--down)}
+.vban p{color:var(--ink-2)}
+.fw{border:1px dashed var(--line-2);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
+.lbt .thead,.lbt .trow{--cols:36px minmax(0,1.6fr) minmax(0,.6fr) minmax(0,.6fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.2fr)}
+.vdt .thead,.vdt .trow{--cols:86px minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.6fr)}
+.cnt .thead,.cnt .trow{--cols:minmax(0,2.2fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.6fr) 80px}
+.trow .mini{width:100%}
+.who2{display:flex;align-items:center;gap:10px;min-width:0}
+.who2 b{font-family:var(--mono);font-weight:500;font-size:13.5px}
+.prof{display:flex;flex-direction:column;gap:16px}
+.prof-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.prof-h h2{font-family:var(--mono);font-stretch:100%;font-weight:500;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+.tre{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.tre-big{padding:22px;display:flex;flex-direction:column;gap:16px}
+.tre-big .big-num{font-size:clamp(44px,6vw,72px)}
+.tre-big .big-num small{font-size:.32em;color:var(--ink-3);margin-left:8px;letter-spacing:0}
+.tre-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tre-parts div{border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:4px}
+.tre-parts b{font-family:var(--mono);font-weight:400;font-size:20px}
+.stack{display:flex;flex-direction:column;gap:16px}
+@media (max-width:1100px){.term,.tre{grid-template-columns:minmax(0,1fr)}.gate{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .lbt .trow{grid-template-columns:28px minmax(0,1fr) auto}
+  .lbt .trow>.hm{display:none}
+  .vdt .trow{grid-template-columns:76px minmax(0,1fr) auto}
+  .vdt .trow>.hm{display:none}
+  .cnt .trow{grid-template-columns:minmax(0,1fr) auto auto}
+  .cnt .trow>.hm{display:none}
+  .plist .pr2{grid-template-columns:minmax(0,1fr) 62px auto}
+  .plist .pr2 .hm{display:none}
+  .hist .hr{grid-template-columns:40px 42px minmax(0,1fr) auto}
+  .hist .hr .hm{display:none}
+  .tre-parts{grid-template-columns:minmax(0,1fr)}
+  .gate{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#live" aria-label="FUNDED home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4.5h18" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/><path d="M3 20h18" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.6 2.6" opacity=".6"/><path d="M3.5 16.5 8.5 12l3.5 2.6 6-7.6" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="4.6" r="2.6" fill="var(--accent)"/></svg><b>FUNDED</b></a>
+    <button class="sbtn" type="button" id="s-search"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg>Find a trader<kbd>Ctrl K</kbd></button>
+    <nav class="snav" id="snav">
+      <a href="#live" class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 3.5 9.5 8M2 8h7.5M2 12.5 9.5 8"/><rect x="10.5" y="6.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg>Live desk</a>
+      <a href="#challenge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 13.5h12"/><path d="M2.5 11 6 7.5l2.5 2L13 4"/><path d="M2 2.5h12" stroke-dasharray="1.5 2"/></svg>Your challenge</a>
+      <a href="#board"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></svg>Leaderboard<span class="badge" id="b-active">0</span></a>
+      <a href="#verdicts"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.2 11.5 13 4.5"/></svg>Verdicts</a>
+      <a href="#coins"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="8" r="3.6"/><circle cx="10.5" cy="8" r="3.6"/></svg>Coins</a>
+      <a href="#treasury"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M2 7h12M5 2.5h6"/></svg>Treasury</a>
+      <div class="ssep"></div>
+      <a href="#docs"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 1.75h5.5L12.5 4.75v9.5H4z"/><path d="M6 8h4.5M6 10.8h4.5"/></svg>Docs</a>
+    </nav>
+    <div class="sfoot">
+      <div class="rule"><span class="label">The test</span><p>+20% in 7 days on 10 SOL paper. Touch −10% and it’s over. Hold <span data-ticker>$FUNDED</span> to start.</p></div>
+      <button class="sca" type="button" data-copy-ca><span class="k">CA</span><code data-ca="short" data-empty="at launch"></code><em>Copy</em></button>
+      <div class="wallet"><button class="btn" type="button" data-wallet><span>Connect wallet</span></button></div>
+      <a class="btn pri" data-buy href="#">Buy <span data-ticker>$TICKER</span></a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="live" id="live">
+      <header class="mtop">
+        <div><h1>Pass the test. Trade the treasury.</h1><p>A prop desk for memecoins. Pass a 7-day paper challenge on real LaunchLab coins and trade a wallet funded by the <span data-ticker>$FUNDED</span> treasury. No fee for the test. You just hold the coin.</p></div>
+        <div class="status"><span data-dot>Loading</span><span class="muted">·</span><span id="upd">connecting</span></div>
+      </header>
+      <div class="panel">
+        <div class="ph"><div style="display:flex;align-items:baseline"><h2>Live desk</h2><span class="sub">7-day challenges · real prices · rules checked on every tick</span></div><div class="counter" id="counter"></div></div>
+        <div class="stage">
+          <div class="col">
+            <div class="chead"><span>On the desk</span><span id="ch-label" class="ex">Example run</span></div>
+            <div class="chal" id="chal"></div>
+          </div>
+          <div class="col">
+            <div class="chead"><span>Leaderboard · active</span><span class="ex" id="lb-label">Example board</span></div>
+            <div class="lb" id="lb"></div>
+            <div class="chead" style="margin-top:6px"><span>Latest verdicts</span><span>Result · Time</span></div>
+            <div class="vd" id="vd"></div>
+            <div class="start">
+              <ol><li><b>01 · HOLD</b>Hold <span data-ticker>$FUNDED</span>, checked live</li><li><b>02 · SIGN</b>Sign in with your wallet, no transaction</li><li><b>03 · TRADE</b>10 SOL paper on real coins for 7 days</li></ol>
+              <a class="btn pri" href="#challenge">Start the challenge</a>
+            </div>
+          </div>
+        </div>
+        <div class="pf"><span data-mode-note hidden><span></span></span><span id="pf-r" class="mono"></span></div>
+      </div>
+    </section>
+<!-- @fold -->
+
+    <section class="sec" id="challenge">
+      <div class="head"><div><h2>Your challenge</h2><p>10 SOL of paper, real coins, real prices. Every fill pays slippage from the pool’s liquidity and a <span id="r-fee">1</span>% swap fee, priced by the server, not your browser.</p></div><span class="dot" id="me-dot">Signed out</span></div>
+      <div id="mine"></div>
+    </section>
+
+    <section class="sec" id="board">
+      <div class="head"><div><h2>Leaderboard</h2><p>Every live challenge, marked to market. Click a trader for their profile and every run they’ve had.</p></div>
+        <form class="search" id="find" role="search" novalidate style="max-width:420px">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <input id="find-q" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a wallet to see its profile" aria-label="Wallet address">
+          <button class="btn sm" type="submit">Open</button>
+        </form>
+      </div>
+      <div class="card tbl lbt">
+        <div class="thead"><span>#</span><span>Trader</span><span class="r">Day</span><span class="r">Trades</span><span class="r">Equity</span><span class="r">PnL</span><span class="r">Room to floor</span><span class="r">Floor → target</span></div>
+        <div id="lb-rows"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="trader" hidden>
+      <div class="prof" id="prof"></div>
+    </section>
+
+    <section class="sec" id="verdicts">
+      <div class="head"><div><h2>Verdicts</h2><p>Every challenge that ended. Passed means +<span class="r-target">20</span>% before day <span class="r-days">7</span> without touching the floor. Nothing is deleted.</p></div><div class="tabs" id="vd-tabs"><button type="button" class="on" data-v="all">All</button><button type="button" data-v="pass">Passed</button><button type="button" data-v="fail">Failed</button></div></div>
+      <div class="card tbl vdt">
+        <div class="thead"><span>Result</span><span>Trader</span><span class="r">Final</span><span>Reason</span><span class="r">Ran for</span><span class="r">When</span></div>
+        <div id="vd-rows"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="coins">
+      <div class="head"><div><h2>Tradable coins</h2><p>Live coins from Raydium LaunchLab. Any Solana coin works too: paste its CA in your challenge. The rule is at least <span id="r-liq">$10K</span> liquidity.</p></div><div class="tabs" id="tabs"><button type="button" class="on" data-tab="trending">Trending</button><button type="button" data-tab="new">New</button><button type="button" data-tab="graduated">Graduated</button></div></div>
+      <div class="card tbl cnt">
+        <div class="tbl-note" data-mode-note hidden><span></span><span data-dot>Preview</span></div>
+        <div class="thead"><span>Coin</span><span class="r">Mcap</span><span class="r">Liquidity</span><span class="r">To graduation</span><span class="r">Age</span><span class="r"></span></div>
+        <div id="rows"></div>
+        <div class="more" id="more" hidden><button class="btn sm" type="button" id="more-b">Show more</button></div>
+      </div>
+    </section>
+
+    <section class="sec" id="treasury">
+      <div class="head"><div><h2>Treasury</h2><p>Every trade on a coin launched through FUNDED’s LaunchLab platform pays a platform fee. That fee is the treasury, and the treasury is the desk’s capital.</p></div><span class="dot" id="tre-dot">Preview</span></div>
+      <div class="tre">
+        <div class="stack">
+          <div class="card tre-big" id="tre-big"></div>
+          <div class="card stats" id="stat-row"></div>
+        </div>
+        <div class="stack">
+          <div class="card receipt" id="funded-box"></div>
+          <div class="card receipt" id="fees"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="docs">
+      <div class="head"><div><h2>Docs</h2><p>How the test works, what is live today, and what is still a preview.</p></div><a class="btn sm" data-docs>Full docs</a></div>
+      <div class="dgrid">
+        <article class="card"><h3>The test</h3><p>Hold <span data-ticker>$FUNDED</span>, sign in with your wallet and get 10 SOL of paper. Reach 12 SOL of equity within 7 days and you pass. If your equity touches 9 SOL at any point the server sees it, you fail. One coin can never hold more than 2 SOL of your cost, and only coins with at least $10K liquidity can be bought.</p></article>
+        <article class="card"><h3>What is live</h3><p>Sign-in, the holder check, paper fills on live DexScreener prices with slippage and fees, the rule engine, the leaderboard, verdicts, trader profiles and the treasury balance read from the platform fee vault. All of it runs on this site today.</p></article>
+        <article class="card"><h3>What is a preview</h3><p>Funded wallets, payouts and the <span class="r-split">80</span>/<span class="r-split2">20</span> profit split are not live. When you pass, the site shows the wallet you would get. No real SOL moves, and nothing on this site can move your funds.</p></article>
+        <article class="card receipt" id="fees-doc"></article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot">
+        <div><a class="brand" href="#live" style="display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:19px"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4.5h18" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/><path d="M3 20h18" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.6 2.6" opacity=".6"/><path d="M3.5 16.5 8.5 12l3.5 2.6 6-7.6" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="4.6" r="2.6" fill="var(--accent)"/></svg>FUNDED</a><p>A prop desk for memecoins. Pass the test. Trade the treasury.</p></div>
+        <div><h4>Desk</h4><ul><li><a href="#live">Live desk</a></li><li><a href="#challenge">Your challenge</a></li><li><a href="#board">Leaderboard</a></li><li><a href="#verdicts">Verdicts</a></li></ul></div>
+        <div><h4>Docs</h4><ul><li><a data-docs>How it works</a></li><li><a data-docs="rules">Rules</a></li><li><a data-docs="fees">Fees</a></li><li><a data-docs="risks">Risks</a></li></ul></div>
+        <div><h4>Links</h4><ul><li><a data-buy href="#">Buy <span data-ticker>$TICKER</span></a></li><li><a data-x href="#">X</a></li><li><a href="https://raydium.io/launchpad/" target="_blank" rel="noopener">Raydium LaunchLab</a></li></ul></div>
+      </div>
+      <div class="risk">Paper trading only. Challenges use simulated SOL on live prices, and funded wallets, payouts and the profit split are a preview. FUNDED never asks for your seed phrase and never sends a transaction from your wallet. Memecoins are highly speculative. Not financial advice.</div>
+    </footer>
+<!-- /fold -->
+  </main>
+</div>
+
+<script>
+/* ===== Fill in at launch ===== */
+const CONFIG = {
+  name: "FUNDED", ticker: "FUNDED",
+  ca: "",            // $FUNDED CA (also set TOKEN_CA on Vercel so the server checks holders)
+  buy: "", x: "",
+  platformId: "",    // FUNDED's LaunchLab platform config (its fees are the treasury; the server reads PLATFORM_ID)
+  feed: "all",       // every new LaunchLab coin can be traded in a challenge
+  rules: { start: 10, target: 20, floor: 10, days: 7, maxPos: 2, minTrade: 0.05, minLiq: 10000, fee: 1, minHold: 1, split: 80 },
+  fees: [ { label: "Treasury (funds traders)", pct: 80, note: "the desk’s capital" }, { label: "Buys back $TOKEN", pct: 20 } ]
+};
+</script>
+<script>/* labkit engine · shared by every layout. Reads CONFIG (set in a script above this one). */
+const $ = id => document.getElementById(id);
+const Lab = (() => {
+  const C = Object.assign({ feed: "pad", rpc: "https://api.mainnet-beta.solana.com", docs: "docs.html", fees: [] }, typeof CONFIG !== "undefined" ? CONFIG : {});
+  const isAddr = s => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(String(s || ""));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const clean = s => String(s || "").trim().replace(/^\$/, "");
+  const short = s => s && s.length > 12 ? s.slice(0, 4) + "…" + s.slice(-4) : (s || "");
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const CA = isAddr(C.ca) ? C.ca : null;
+  const TICK = "$" + clean(C.ticker || "TOKEN").toUpperCase();
+  const WSOL = "So11111111111111111111111111111111111111112";
+  const RAY = "https://launch-mint-v1.raydium.io";
+  const coinUrl = m => m && m.endsWith("pump") ? `https://pump.fun/coin/${m}` : `https://raydium.io/launchpad/token/?mint=${m}`;
+  const BUY = C.buy || (CA ? coinUrl(CA) : null);
+
+  function num(v, d = 2){
+    if (v == null || !isFinite(v)) return "—";
+    const a = Math.abs(v);
+    if (a >= 1e12) return (v / 1e12).toFixed(2) + "T";
+    if (a >= 1e9) return (v / 1e9).toFixed(2) + "B";
+    if (a >= 1e6) return (v / 1e6).toFixed(2) + "M";
+    if (a >= 1e5) return (v / 1e3).toFixed(0) + "K";
+    if (a >= 1e3) return (v / 1e3).toFixed(1) + "K";
+    if (a >= 1) return v.toFixed(a >= 100 ? 0 : d);
+    if (a === 0) return "0";
+    return Number(v.toPrecision(3)).toString();
+  }
+  const usd = v => v == null || !isFinite(v) ? "—" : "$" + num(v);
+  function pct(v){
+    if (v == null || !isFinite(v)) return "—";
+    if (v === 0) return "0%";
+    if (Math.abs(v) >= 10) return v.toFixed(1) + "%";
+    if (Math.abs(v) >= 1) return v.toFixed(2) + "%";
+    return Number(v.toPrecision(2)) + "%";
+  }
+  function age(ms){
+    const s = Math.max(1, Math.round((Date.now() - ms) / 1000));
+    if (s < 60) return s + "s"; const m = Math.round(s / 60); if (m < 60) return m + "m";
+    const h = Math.round(m / 60); if (h < 48) return h + "h"; return Math.round(h / 24) + "d";
+  }
+  function av(img, sym, cls = ""){
+    const ini = esc(clean(sym).slice(0, 3).toUpperCase() || "?");
+    return `<span class="av ${cls}">${ini}${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
+  }
+
+  /* ---------- network ---------- */
+  async function getJSON(url, opt = {}, ms = 9000){
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    try { const r = await fetch(url, Object.assign({ signal: c.signal }, opt)); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
+    finally { clearTimeout(t); }
+  }
+  async function fetchVia(url){
+    try { return await getJSON(url); }
+    catch (e){ if (/^https?:$/.test(location.protocol)) return await getJSON("/api/proxy?u=" + encodeURIComponent(url)); throw e; }
+  }
+  async function rpc(method, params){
+    const j = await getJSON(C.rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+    if (j.error) throw new Error(j.error.message); return j.result;
+  }
+
+  /* ---------- prices (DexScreener) ---------- */
+  const P = new Map(); let solUsd = null; const SNAP_SOL = 70.9;
+  async function loadPrices(mints){
+    const want = [...new Set(mints.filter(isAddr))].filter(m => !P.has(m) || Date.now() - P.get(m).at > 60000);
+    try {
+      for (let i = 0; i < want.length; i += 30){
+        const chunk = want.slice(i, i + 30), best = new Map();
+        const j = await fetchVia(`https://api.dexscreener.com/tokens/v1/solana/${chunk.join(",")}`);
+        (Array.isArray(j) ? j : []).forEach(pr => {
+          const liq = (pr.liquidity && pr.liquidity.usd) || 0, m = pr.baseToken && pr.baseToken.address;
+          if (pr.quoteToken && pr.quoteToken.address === WSOL && +pr.priceNative > 0 && liq > 25000) solUsd = +pr.priceUsd / +pr.priceNative;
+          if (!m || !chunk.includes(m)) return;
+          const cur = best.get(m);
+          if (!cur || liq > cur.liq){ const p = +pr.priceUsd || null, fdv = pr.fdv || null; best.set(m, { mint: m, name: String(pr.baseToken.name || "").trim(), sym: clean(pr.baseToken.symbol), img: pr.info && pr.info.imageUrl, priceUsd: p, mcap: pr.marketCap || fdv, liq, ch24: pr.priceChange ? pr.priceChange.h24 : null, supply: fdv && p ? fdv / p : null, at: Date.now() }); }
+        });
+        chunk.forEach(m => P.set(m, best.get(m) || { mint: m, missing: true, at: Date.now() }));
+      }
+      if (!solUsd){ const j = await fetchVia(`https://api.dexscreener.com/tokens/v1/solana/${WSOL}`); let b = 0; (Array.isArray(j) ? j : []).forEach(pr => { const l = (pr.liquidity && pr.liquidity.usd) || 0; if (pr.baseToken.address === WSOL && /USD/.test(pr.quoteToken.symbol) && l > b){ b = l; solUsd = +pr.priceUsd; } }); }
+    } catch (e){ /* keep what we have */ }
+    if (!solUsd) solUsd = SNAP_SOL;
+  }
+  const info = m => { const i = P.get(m); return i && !i.missing ? i : null; };
+
+  /* ---------- LaunchLab coins ----------
+     CONFIG.feed = "pad": coins from your own platform config (platformId). Until it is set, the feed shows
+                          live coins from all of LaunchLab, labelled Preview.
+     CONFIG.feed = "all": always every new LaunchLab coin (buy engines, scanners). Labelled Live. */
+  const SNAP_DATE = "26 Nov 2026";
+  const SNAP = [
+    ["8N4DA1amj5gw3eKwE1Dvt9xarvDnxGPDJ8MPfhCXrank", "Ranko", "RANKO", 3279, 4.77, 2535, 1795699983000],
+    ["76S3Wx8fVX4P39TC9hp9W1qTicKGQtnCtAqbFywxHMiN", "feer", "FEER", 2384, 1.47, 1417, 1795700104000],
+    ["APqUN7DBUAgnXZ23EdUAiKkfN8hh72fWFr69fg5bLend", "Blend", "BLEND", 17805, 1.79, 0, 1794088527000],
+    ["5Fis49VQ4XR2k1PjScGSBPbFrc7H9N7YFcRGz6k5sLUJ", "Good Buoy", "BUOY", 14151, .16, 1115, 1793653978000],
+    ["Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr", "FLOAT", "FLOAT", 2348719, 100, 0, 1793224397000],
+    ["5NRzuqfyd4r7dHHKDpMY9HdGM2BMgSQhcZAbXTcfLoat", "Be Like José", "JOSE", 12736, 100, 0, 1794005330000],
+    ["Hy4iuJwuo9hAUMgMsNpFXANvKSnGmFFqcjBZuiCFpJCP", "Privacy Inu", "PI", 11723, 100, 0, 1794001680000],
+    ["2StNe98imN7M6K341a7a4xvc8eNTvLCde5EugAKfLoat", "Pirate Shop Token", "PIRATE", 11019, 100, 0, 1793718606000],
+    ["3hWkYmr81vZbyVnTPzcSjSNxxZuSmSdrQUohx86Rrxqf", "TAOLF", "TAOLF", 9976, 100, 0, 1794084648000],
+    ["5shzBFRCpn5H8fJcWyCpd1s7avjgY1gMbPBU6nFvukij", "Dog In Vest", "INVEST", 7893, 100, 0, 1794095202000]
+  ].map(([mint, name, sym, mcap, rate, vol, at]) => ({ mint, name, sym, img: null, mcap, rate, grad: rate >= 100, vol, at, snap: true }));
+  let coins = [], mode = "loading", hot = null;
+  const norm = r => {
+    const rate = clamp(Number(r.finishingRate || 0), 0, 100);
+    return { mint: r.mint, name: r.name || r.symbol, sym: clean(r.symbol), img: r.imgUrl, mcap: Number(r.marketCap) || null, rate, grad: rate >= 100, vol: Number(r.volumeU) || 0, at: Number(r.createAt) || Date.now(), quote: r.mintB && clean(r.mintB.symbol), creator: r.creator, desc: r.description, x: r.twitter, web: r.website, pad: r.platformInfo && r.platformInfo.name };
+  };
+  async function page(q){ const j = await fetchVia(`${RAY}/get/list?${q}&mintType=default&includeNsfw=false`); return (j && j.data && j.data.rows) || []; }
+  async function loadCoins(size = 100){
+    const own = C.feed === "pad" && C.platformId;
+    const q = own ? `platformId=${C.platformId}&` : "";
+    try {
+      coins = (await page(`${q}sort=new&size=${size}`)).map(norm).filter(c => c.mint !== CA);
+      try { hot = own ? (await page(`${q}sort=hotToken&size=50`)).map(r => r.mint) : null; } catch (e){ hot = null; }
+      mode = own || C.feed === "all" ? "live" : "preview";
+    } catch (e){
+      if (!coins.length || coins[0].snap){ coins = SNAP.slice(); mode = "snap"; }
+    }
+    return coins;
+  }
+  function sortCoins(list, tab){
+    list = list.slice();
+    if (tab === "new") return list.sort((a, b) => b.at - a.at);
+    if (tab === "graduating") return list.filter(c => !c.grad).sort((a, b) => b.rate - a.rate);
+    if (tab === "graduated") return list.filter(c => c.grad).sort((a, b) => (b.mcap || 0) - (a.mcap || 0));
+    if (hot){ const r = new Map(hot.map((m, i) => [m, i])); return list.sort((a, b) => (r.has(a.mint) ? r.get(a.mint) : 1e6) - (r.has(b.mint) ? r.get(b.mint) : 1e6) || b.vol - a.vol); }
+    return list.sort((a, b) => (b.vol - a.vol) || ((b.mcap || 0) - (a.mcap || 0)));
+  }
+  const COIN_COLS = "minmax(0,2.2fr) minmax(0,.9fr) minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.6fr)";
+  const COIN_HEAD = `<span>Coin</span><span class="r">Mcap</span><span class="r">To graduation</span><span class="r">Volume</span><span class="r">Age</span>`;
+  function prog(c){
+    return c.grad ? `<div class="prog r full"><span class="tag">Graduated</span></div>`
+      : `<div class="prog r full"><div class="bar"><i style="width:${Math.max(c.rate, 1.5).toFixed(1)}%"></i></div><span class="pc">${c.rate < 10 ? c.rate.toFixed(1) : Math.round(c.rate)}%</span></div>`;
+  }
+  function coinRow(c){
+    return `<div class="trow act" tabindex="0" data-href="${esc(coinUrl(c.mint))}"><div class="coin">${av(c.img, c.sym)}<div class="nm"><b>${esc(c.name)}</b><small>$${esc(c.sym.toUpperCase())}</small></div></div><div class="n r">${usd(c.mcap)}</div>${prog(c)}<div class="n r hm">${c.vol ? usd(c.vol) : "—"}</div><div class="n r hm muted">${age(c.at)}</div></div>`;
+  }
+  function modeText(){
+    const T = { live: "Live", preview: "Preview", snap: "Snapshot", error: "Offline", loading: "Loading" }[mode];
+    const note = mode === "preview" ? `Preview: live coins from all of LaunchLab. Coins launched on ${esc(C.name || "the pad")} replace these when it opens.`
+      : mode === "snap" ? `Can’t reach Raydium right now. Showing a ${SNAP_DATE} snapshot. Retrying every 30 seconds.`
+      : mode === "loading" ? "Loading coins from Raydium LaunchLab…" : "";
+    return { label: T, note };
+  }
+  function setDots(){
+    const t = modeText();
+    document.querySelectorAll("[data-dot]").forEach(el => { el.className = "dot" + (mode === "live" ? " live" : mode === "snap" || mode === "error" ? " off" : ""); el.textContent = t.label; });
+    document.querySelectorAll("[data-mode-note]").forEach(el => { el.hidden = !t.note; const s = el.querySelector("span"); (s || el).innerHTML = t.note; });
+  }
+
+  /* ---------- wallet ---------- */
+  let wallet = null; const onW = [];
+  const provider = () => (window.phantom && window.phantom.solana) || (window.backpack && window.backpack.solana) || window.solflare || window.solana || null;
+  function toast(btn, msg){
+    const host = btn.closest(".wallet") || btn.parentElement; let t = host.querySelector(".toast");
+    if (!t){ t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); host.appendChild(t); }
+    t.innerHTML = msg; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, 5000);
+  }
+  function paintWallet(){ document.querySelectorAll("[data-wallet]").forEach(b => { const l = b.querySelector("span") || b; l.textContent = wallet ? short(wallet) : (b.dataset.wallet || "Connect wallet"); b.classList.toggle("pri", !!wallet); }); onW.forEach(f => f(wallet)); }
+  async function connect(btn){
+    const p = provider();
+    if (!p){ toast(btn, "No Solana wallet found in this browser. Install <b>Phantom</b>, <b>Solflare</b> or <b>Backpack</b>, then reload."); return; }
+    try { const r = await p.connect(); const pk = (r && r.publicKey) || p.publicKey; if (!pk) throw 0; wallet = pk.toString(); paintWallet(); }
+    catch (e){ toast(btn, "Connection was cancelled."); }
+  }
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-wallet]");
+    if (b){ if (wallet){ try { const p = provider(); p && p.disconnect && await p.disconnect(); } catch (x){} wallet = null; paintWallet(); toast(b, "Disconnected."); } else connect(b); return; }
+    if (!e.target.closest(".wallet")) document.querySelectorAll(".toast").forEach(t => t.hidden = true);
+    const r = e.target.closest("[data-href]");
+    if (r && !e.target.closest("a,button")){ const a = document.createElement("a"); a.href = r.dataset.href; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
+  });
+  document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-href]")){ e.preventDefault(); e.target.click(); } });
+
+  /* ---------- wiring: CA, buy, X, docs ---------- */
+  function copy(text, btn){
+    const o = btn.dataset.l || (btn.dataset.l = btn.textContent);
+    const done = t => { btn.textContent = t; setTimeout(() => btn.textContent = o, 1500); };
+    try { navigator.clipboard.writeText(text).then(() => done("Copied"), () => done("Copy failed")); } catch (e){ done("Copy failed"); }
+  }
+  function wire(){
+    document.querySelectorAll("[data-ca]").forEach(el => { if (CA){ el.textContent = el.dataset.ca === "short" ? short(CA) : CA; el.classList.add("has"); } else el.textContent = el.dataset.empty || "CA posted here and on X at launch"; });
+    document.querySelectorAll("[data-copy-ca]").forEach(b => { if (!CA){ b.hidden = true; return; } b.addEventListener("click", e => { e.preventDefault(); copy(CA, b.querySelector("em") || b); }); });
+    document.querySelectorAll("[data-buy]").forEach(a => { if (BUY){ a.href = BUY; a.target = "_blank"; a.rel = "noopener"; } else { a.classList.add("off"); if (a.classList.contains("btn")) a.textContent = "Buy at launch"; } });
+    document.querySelectorAll("[data-x]").forEach(a => { if (C.x){ a.href = C.x; a.target = "_blank"; a.rel = "noopener"; } else (a.closest("li") || a).hidden = true; });
+    document.querySelectorAll("[data-docs]").forEach(a => a.href = C.docs + (a.dataset.docs ? "#" + a.dataset.docs : ""));
+    document.querySelectorAll("[data-ticker]").forEach(el => el.textContent = TICK);
+    paintWallet();
+  }
+
+  /* ---------- fee split ---------- */
+  const FEE_COLORS = ["var(--data)", "var(--ink-2)", "var(--faint)", "var(--line-2)"];
+  function feeSplit(el, total){
+    const f = C.fees || [], sum = f.reduce((a, x) => a + x.pct, 0) || 100;
+    el.innerHTML = `<div class="rh"><b>Where the fees go</b><span class="dot">${total != null ? esc(total) : "per trade"}</span></div>
+      <div class="split">${f.map((x, i) => `<i style="width:${x.pct / sum * 100}%;background:${FEE_COLORS[i % 4]}"></i>`).join("")}</div>
+      ${f.map((x, i) => `<div class="rl"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;background:${FEE_COLORS[i % 4]}"></i>${esc(x.label.replace("$TOKEN", TICK))}</span><em>${Math.round(x.pct / sum * 100)}%</em>${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}`;
+  }
+
+  /* ---------- boot ---------- */
+  function start(render, every = 30000){
+    wire(); setDots(); render();
+    const tick = async () => { await loadCoins(); setDots(); render(); };
+    tick(); setInterval(tick, every); setInterval(render, 15000);
+  }
+
+  return {
+    C, CA, TICK, BUY, isAddr, esc, clean, short, clamp, num, usd, pct, age, av, coinUrl,
+    getJSON, fetchVia, rpc, loadPrices, info, get solUsd(){ return solUsd; },
+    loadCoins, sortCoins, coinRow, COIN_COLS, COIN_HEAD, prog,
+    get coins(){ return coins; }, get mode(){ return mode; }, set mode(v){ mode = v; }, modeText, setDots,
+    get wallet(){ return wallet; }, onWallet: f => onW.push(f), copy, wire, feeSplit, start
+  };
+})();
+</script>
+<script>
+/* ===== FUNDED · the desk ===== */
+const L = Lab, put = (id, h) => { const e = $(id); if (e) e.innerHTML = h; };
+let R = L.C.rules;
+const DAY = 864e5;
+const TGT = () => R.start * (1 + R.target / 100), FLR = () => R.start * (1 - R.floor / 100);
+const f2 = v => (v == null || !isFinite(v) ? "—" : (+v).toFixed(2));
+const sgn = v => (v == null || !isFinite(v)) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
+const railPct = v => L.clamp((v - FLR()) / (TGT() - FLR()) * 100, 0, 100);
+const shortW = w => L.short(w);
+const dur = ms => { const h = Math.max(0, ms) / 36e5; return h >= 24 ? `${Math.floor(h / 24)}d ${Math.round(h % 24)}h` : `${Math.floor(h)}h ${Math.round(h % 1 * 60)}m`; };
+const api = async (path, body) => {
+  const r = await fetch(path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" });
+  let j = {}; try { j = await r.json(); } catch (e){}
+  if (!r.ok) { const err = new Error(j.error || `The desk answered ${r.status}.`); err.status = r.status; throw err; }
+  return j;
+};
+const onSite = /^https?:$/.test(location.protocol);
+
+/* ---------- example data: only shown until the first real run exists, always labelled ---------- */
+const EX_AT = Date.now() - 3.6 * DAY;
+const EX = { example: true, who: "Example trader", at: EX_AT, end: EX_AT + 7 * DAY, st: "live", n: 14, cash: 7.2,
+  eqs: [[0, 10], [.3, 10.14], [.6, 9.86], [.9, 9.63], [1.2, 9.92], [1.5, 10.35], [1.8, 10.22], [2.1, 10.71], [2.4, 10.58], [2.7, 11.02], [3.0, 11.31], [3.3, 11.16], [3.6, 11.42]].map(([d, v]) => [EX_AT + d * DAY, v]),
+  eq: 11.42, lo: 9.63, pos: [] };
+const EX_BOARD = [["9wQe…4kTr", 3.6, 11.42, 14], ["Hm2x…pA7c", 2.1, 11.05, 9], ["3fPa…Lq8N", 5.2, 10.74, 22], ["Bz6t…uY1d", 1.4, 10.31, 6], ["Ke9r…7sVb", 4.8, 9.52, 18]];
+const EX_VERDICTS = [["pass", "Tc4m…Jw2s", "+21.6% in 5d 4h", "2h"], ["fail", "8nVd…oR3k", "hit −10% on day 2", "5h"], ["pass", "Qy7e…bN5f", "+20.3% in 6d 21h", "1d"]];
+
+/* ---------- state ---------- */
+let desk = null, me = null, myW = null, tok = null, hold = null, sel = null, tab = "trending", showN = 10, vdTab = "all", lastAt = null, prof = null, busy = false, flash = null;
+try { const s = JSON.parse(localStorage.getItem("funded.tok") || "null"); if (s && s.exp > Date.now()) { tok = s; hold = s.hold || null; } } catch (e){}
+
+/* ---------- paper fills, same maths as the server (for estimates and live marking between server checks) ---------- */
+const reserve = (liq, sol) => Math.max(.5, (liq / 2) / sol);
+function estBuy(sol, i){ const s = L.solUsd || 150, spot = i.priceUsd / s, Y = reserve(i.liq, s), net = sol * (1 - R.fee / 100), avg = spot * (1 + net / Y); return { qty: net / avg, avg, impact: (avg / spot - 1) * 100, feeSol: sol * R.fee / 100 }; }
+function estSell(qty, i){ const s = L.solUsd || 150, spot = i.priceUsd / s, Y = reserve(i.liq, s), q = qty * spot; return Y * q / (Y + q) * (1 - R.fee / 100); }
+
+/* ---------- the challenge card ---------- */
+const charts = new Map();
+function chartSVG(el, ch){
+  const W = Math.max(280, el.clientWidth || 600), H = W < 520 ? 160 : 196, top = 26, bot = 24;
+  const lo = Math.min(FLR(), ...ch.eqs.map(p => p[1])) - .45, hi = Math.max(TGT(), ...ch.eqs.map(p => p[1])) + .45;
+  const y = v => top + (hi - v) / (hi - lo) * (H - top - bot), x = t => 10 + L.clamp((t - ch.at) / DAY, 0, R.days) / R.days * (W - 20);
+  const yT = y(TGT()), yF = y(FLR()), yS = y(R.start);
+  const nowT = ch.st === "live" ? Date.now() : (ch.done || Date.now());
+  const pts = ch.eqs.concat(ch.st === "live" && ch.eq != null ? [[nowT, ch.eq]] : []);
+  const dayNow = (nowT - ch.at) / DAY;
+  let g = "";
+  for (let d = 0; d <= R.days; d++) g += `<line x1="${x(ch.at + d * DAY)}" x2="${x(ch.at + d * DAY)}" y1="${top - 8}" y2="${H - bot}" stroke="var(--line)"/>` + (d < R.days ? `<text x="${x(ch.at + (d + .5) * DAY)}" y="${H - 8}" text-anchor="middle" fill="${d < Math.ceil(dayNow) ? "var(--ink-3)" : "var(--faint)"}" font-family="var(--mono)" font-size="10">D${d + 1}</text>` : "");
+  const P = pts.map(([t, v]) => `${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const [lt, lv] = pts[pts.length - 1];
+  const lineCol = ch.st === "fail" ? "var(--down)" : "var(--accent)";
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Equity curve with the target and the drawdown floor">
+    ${g}
+    ${ch.st === "live" ? `<rect x="${x(lt)}" y="${top - 8}" width="${Math.max(0, x(ch.at + R.days * DAY) - x(lt))}" height="${H - bot - top + 8}" fill="var(--bg)" opacity=".35"/>` : ""}
+    <line x1="0" x2="${W}" y1="${yS}" y2="${yS}" stroke="var(--line-2)" stroke-dasharray="2 4"/>
+    <text x="${W - 12}" y="${yS - 6}" text-anchor="end" fill="var(--ink-3)" font-family="var(--mono)" font-size="10">START ${f2(R.start)}</text>
+    <line x1="0" x2="${W}" y1="${yT}" y2="${yT}" stroke="var(--accent)" stroke-width="1.5"/>
+    <text x="12" y="${yT - 7}" fill="var(--accent)" font-family="var(--mono)" font-size="10.5" letter-spacing=".04em">TARGET +${R.target}% · ${f2(TGT())} SOL</text>
+    <line x1="0" x2="${W}" y1="${yF}" y2="${yF}" stroke="var(--down)" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="12" y="${yF + 15}" fill="var(--down)" font-family="var(--mono)" font-size="10.5" letter-spacing=".04em">FLOOR −${R.floor}% · ${f2(FLR())} SOL</text>
+    <polygon points="${x(ch.at)},${yS} ${P} ${x(lt)},${yS}" fill="${lineCol}" opacity=".07"/>
+    <polyline points="${P}" fill="none" stroke="${lineCol}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${ch.st === "live" ? `<line x1="${x(lt)}" x2="${x(lt)}" y1="${top - 8}" y2="${H - bot}" stroke="var(--ink-3)" stroke-dasharray="2 3"/>` : ""}
+    <circle cx="${x(lt)}" cy="${y(lv)}" r="7" fill="${lineCol}" opacity=".18"/><circle cx="${x(lt)}" cy="${y(lv)}" r="3.6" fill="${lineCol}"/>
+  </svg>`;
+}
+function drawCharts(){ document.querySelectorAll("[data-chart]").forEach(el => { const ch = charts.get(el.dataset.chart); if (ch) el.innerHTML = chartSVG(el, ch); }); }
+function statusTag(ch){
+  if (ch.st === "pass") return `<span class="tag solid" style="background:var(--accent);border-color:var(--accent);color:var(--accent-ink)">Passed</span>`;
+  if (ch.st === "fail") return `<span class="tag down">Failed</span>`;
+  const room = (ch.eq - FLR()) / R.start * 100;
+  if (room < 2.5) return `<span class="tag down">Near the floor</span>`;
+  return ch.eq >= R.start ? `<span class="tag up">On track</span>` : `<span class="tag">Under water</span>`;
+}
+function cardHTML(ch, key, opt = {}){
+  charts.set(key, ch);
+  const eq = ch.eq, pnl = (eq / R.start - 1) * 100, prog = L.clamp(pnl / R.target * 100, 0, 100);
+  const end = ch.st === "live" ? Date.now() : (ch.done || Date.now()), day = L.clamp((end - ch.at) / DAY, 0, R.days);
+  const dd = ((ch.lo != null ? Math.min(ch.lo, eq) : eq) / R.start - 1) * 100;
+  const big = Math.max(0, ...(ch.pos || []).map(p => p.c || 0));
+  const left = Math.max(0, ch.end - Date.now());
+  const mP = railPct(eq), sP = railPct(R.start);
+  const who = ch.example ? `${L.av(null, "EX")}<div class="who"><b>${L.esc(ch.who)}</b><small>Day ${Math.max(1, Math.ceil(day))} of ${R.days} · ${ch.n} trades</small></div>`
+    : `${L.av(null, ch.w.slice(0, 2))}<div class="who"><b>${shortW(ch.w)}</b><small>${ch.st === "live" ? `Day ${Math.max(1, Math.ceil(day))} of ${R.days}` : L.esc(ch.why || "")} · ${ch.n} trades</small></div>`;
+  const posRows = (ch.pos || []).slice(0, opt.posMax || 3).map(p => `<div class="pr"><div class="coin">${L.av(p.img, p.sym)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">$${L.esc((p.sym || "?").toUpperCase())}</span></div><span>${f2(p.c)} SOL</span><span class="hm muted">${f2(p.val)}</span><span class="${p.pnl >= 0 ? "up" : "down"}">${sgn(p.pnl)}</span></div>`).join("");
+  return `
+    <div class="ch-top">${who}<div class="r">${statusTag(ch)}</div></div>
+    <div class="ch-nums">
+      <div><span class="label">Equity</span><div class="eq">${f2(eq)}<small>SOL</small></div><div class="pn ${pnl >= 0 ? "up" : "down"}">${sgn(pnl)} · ${Math.round(prog)}% to target</div></div>
+      <div class="k"><span class="label">To target</span><b class="up">${eq >= TGT() ? "done" : "+" + f2(TGT() - eq)}</b></div>
+      <div class="k"><span class="label">Room to floor</span><b class="down">${f2(Math.max(0, eq - FLR()))}</b></div>
+    </div>
+    <div class="chart" data-chart="${key}"></div>
+    <div class="rail" aria-label="Equity between the floor and the target">
+      <div class="tr"><span class="lo" style="width:${sP}%"></span><span class="hi"><i style="width:${Math.max(0, (mP - sP) / (100 - sP) * 100)}%"></i></span></div>
+      <span class="mk" style="left:${mP}%" data-v="${f2(eq)}"></span>
+      <div class="ends"><span class="f">FLOOR ${f2(FLR())}</span><span class="s" style="left:${sP}%">START ${f2(R.start)}</span><span class="t">TARGET ${f2(TGT())}</span></div>
+    </div>
+    <div class="chips">
+      <div><span>Biggest drop</span><b><i class="${dd <= -R.floor ? "no" : ""}"></i>${sgn(Math.min(0, dd))}</b></div>
+      <div><span>Max position</span><b><i></i>${ch.example ? "1.8" : f2(big)} / ${R.maxPos} SOL</b></div>
+      <div><span>Cash</span><b>${f2(ch.cash)} SOL</b></div>
+      <div><span>${ch.st === "live" ? "Time left" : "Ran for"}</span><b>${ch.st === "live" ? dur(left) : dur((ch.done || Date.now()) - ch.at)}</b></div>
+    </div>
+    ${opt.noPos ? "" : `<div class="pos"><div class="chead" style="height:26px"><span>Open positions</span><span>Cost · Value · PnL</span></div>${posRows || `<div class="pr" style="grid-template-columns:1fr"><span class="muted" style="text-align:left;font-family:var(--sans)">${ch.example ? "Example: positions show here." : "All in cash right now."}</span></div>`}</div>`}`;
+}
+
+/* ---------- the desk (first screen) ---------- */
+function renderDesk(){
+  const top = desk && desk.top ? Object.assign({}, desk.top) : null;
+  put("ch-label", top ? "Top of the desk" : "Example run");
+  $("ch-label").className = top ? "tag up" : "ex";
+  put("chal", cardHTML(top || exampleWithCoins(), "desk"));
+  const live = desk ? desk.live : [];
+  $("lb-label").textContent = live.length ? "Live" : "Example board"; $("lb-label").className = live.length ? "tag up" : "ex";
+  put("lb", (live.length ? live.slice(0, 5).map(s => [shortW(s.w), (Date.now() - s.at) / DAY, s.eq, s.n, s.w]) : EX_BOARD).map(([w, d, e, t, full], i) => { const p = (e / R.start - 1) * 100, m = railPct(e), s = railPct(R.start);
+    return `<div class="lr${full ? " act" : ""}" ${full ? `data-trader="${full}" tabindex="0" style="cursor:pointer"` : ""}><span class="i">${i + 1}</span>${L.av(null, w.slice(0, 2), "sq")}<span class="nm"><b>${w}</b><small>Day ${Math.max(1, Math.ceil(d))} · ${t} trades</small></span><span class="mini"><span class="lo"></span><span class="hi"><i style="width:${Math.max(0, (m - s) / (100 - s) * 100)}%"></i></span><span class="m" style="left:${m}%"></span></span><span class="v ${p >= 0 ? "up" : "down"}">${sgn(p)}</span></div>`; }).join(""));
+  const vd = desk ? desk.verdicts : [];
+  put("vd", (vd.length ? vd.slice(0, 3).map(v => [v.st, shortW(v.w), v.st === "pass" ? `${sgn(v.pnl)} in ${dur(v.done - v.at)}` : v.why, L.age(v.done), v.w]) : EX_VERDICTS).map(([k, w, s, t, full]) => `<div class="vr"${full ? ` data-trader="${full}" style="cursor:pointer"` : ""}><span class="tag ${k === "pass" ? "up" : "down"}">${k === "pass" ? "Passed" : "Failed"}</span><div><b>${w}</b><small>${L.esc(s)}${full ? "" : " · example"}</small></div><em>${t}</em></div>`).join(""));
+  const st = desk ? desk.stats : null, tr = desk && desk.treasury;
+  put("b-active", String(st ? st.live : 0));
+  put("counter", `<span>Active <b>${st ? st.live : 0}</b></span><span>·</span><span>Passed <b>${st ? st.passed : 0}</b></span><span>·</span><span>Treasury <b>${tr && tr.on ? f2(tr.totalSol) + " SOL" : "at launch"}</b></span>`);
+  put("pf-r", `Rules: +${R.target}% target · −${R.floor}% floor · ${R.maxPos} SOL max per coin · ${R.days} days`);
+}
+function exampleWithCoins(){
+  const c = L.coins.slice(0, 2);
+  const ex = Object.assign({}, EX);
+  ex.pos = c.length ? [{ sym: c[0].sym, img: c[0].img, c: 1.6, val: 1.97, pnl: 23.4 }, ...(c[1] ? [{ sym: c[1].sym, img: c[1].img, c: 1.2, val: 1.13, pnl: -6.1 }] : [])] : [];
+  return ex;
+}
+
+/* ---------- your challenge ---------- */
+function setTok(t){ tok = t; try { t ? localStorage.setItem("funded.tok", JSON.stringify(t)) : localStorage.removeItem("funded.tok"); } catch (e){} }
+const signedIn = () => tok && myW && tok.w === myW && tok.exp > Date.now();
+function prov(){ return (window.phantom && window.phantom.solana) || (window.backpack && window.backpack.solana) || window.solflare || window.solana || null; }
+async function signIn(){
+  const p = prov(); if (!p || !myW) return;
+  busy = true; renderMine();
+  try {
+    const msg = `Sign in to FUNDED\nWallet: ${myW}\nIssued: ${Date.now()}\nThis signs a message only. No transaction, no fee.`;
+    const r = await p.signMessage(new TextEncoder().encode(msg), "utf8");
+    const sig = r && r.signature ? r.signature : r;
+    const b64 = btoa(String.fromCharCode(...new Uint8Array(sig)));
+    const j = await api("/api/auth", { w: myW, msg, sig: b64 });
+    hold = j.hold; setTok({ w: myW, token: j.token, exp: Date.now() + 23.5 * 36e5, hold: j.hold });
+    flash = null;
+  } catch (e){ flash = ["bad", e.message && !/reject|cancel|denied/i.test(e.message) ? e.message : "Signing was cancelled."]; }
+  busy = false; await loadMe(); renderMine();
+}
+async function startRun(){
+  busy = true; renderMine();
+  try { const j = await api("/api/start", { token: tok.token }); hold = j.hold || hold; me = Object.assign(me || {}, { current: j.current }); flash = ["good", "Challenge started. 10 SOL of paper is on your desk. The clock is running."]; }
+  catch (e){ flash = ["bad", e.message]; if (e.status === 401) setTok(null); }
+  busy = false; renderMine(); loadDesk();
+}
+async function trade(side, mint, x){
+  busy = true; renderMine();
+  try {
+    const j = await api("/api/trade", side === "buy" ? { token: tok.token, side, mint, sol: x } : { token: tok.token, side, mint, frac: x });
+    const t = j.current.tr[0];
+    if (j.closed) me = Object.assign(me || {}, { current: null, last: j.current });
+    else me = Object.assign(me || {}, { current: j.current });
+    flash = j.closed ? null : ["good", t ? (t.s === "b" ? `Bought $${(t.sym || "").toUpperCase()} for ${f2(t.sol)} SOL. Slippage ${t.imp.toFixed(2)}%.` : `Sold $${(t.sym || "").toUpperCase()} for ${f2(t.sol)} SOL (${t.pnl >= 0 ? "+" : "−"}${f2(Math.abs(t.pnl))} SOL).`) : "Done."];
+  } catch (e){ flash = ["bad", e.message]; if (e.status === 401) setTok(null); }
+  busy = false; renderMine(); loadDesk();
+}
+async function loadMe(){
+  if (!myW){ me = null; return; }
+  try { const j = await api(`/api/me?w=${myW}`); if (!me || !me.current || !j.current || (j.current.v || 0) >= (me.current.v || 0) || j.current.id !== me.current.id) me = j; }
+  catch (e){ if (!onSite) me = { current: null, history: [], stats: {}, storage: false }; }
+}
+function gate(title, text, acts, side){
+  return `<div class="card gate"><div><h3>${title}</h3><p>${text}</p><div class="acts">${acts}</div>${flash ? `<div class="msg ${flash[0]}" style="margin-top:14px">${L.esc(flash[1])}</div>` : ""}</div><dl class="specs">${side}</dl></div>`;
+}
+const ruleSpecs = () => `<div><dt>Start</dt><dd>${R.start} SOL paper</dd></div><div><dt>Pass</dt><dd class="ok">${f2(TGT())} SOL (+${R.target}%)</dd></div><div><dt>Fail</dt><dd class="no">${f2(FLR())} SOL (−${R.floor}%)</dd></div><div><dt>Time</dt><dd>${R.days} days</dd></div><div><dt>Max per coin</dt><dd>${R.maxPos} SOL</dd></div><div><dt>Min liquidity</dt><dd>${L.usd(R.minLiq)}</dd></div><div><dt>Swap fee</dt><dd>${R.fee}% per fill</dd></div>`;
+function holdLine(){
+  if (!desk || !desk.holderCheck) return `<div><dt>Holder check</dt><dd><span class="tag">On at launch</span></dd></div>`;
+  if (!hold) return `<div><dt>Holder check</dt><dd>after sign-in</dd></div>`;
+  if (hold.amount == null) return `<div><dt>Holder check</dt><dd class="no">couldn’t read</dd></div>`;
+  return `<div><dt>You hold</dt><dd class="${hold.ok ? "ok" : "no"}">${L.num(hold.amount)} ${L.TICK} ${hold.ok ? "✓" : "✗"}</dd></div><div><dt>Needed</dt><dd>${L.num(R.minHold)} ${L.TICK}</dd></div>`;
+}
+function renderMine(){
+  const dot = $("me-dot");
+  if (!myW){
+    dot.className = "dot"; dot.textContent = "Signed out";
+    put("mine", gate("Connect a wallet to take the test.", `You need ${L.TICK} in the wallet to start. FUNDED only asks your wallet to sign a message, never a transaction, and never asks for a seed phrase.`, `<div class="wallet"><button class="btn pri" type="button" data-wallet><span>Connect wallet</span></button></div><a class="btn" data-buy href="#">Buy ${L.TICK}</a>`, ruleSpecs()));
+    L.wire(); return;
+  }
+  if (!signedIn()){
+    dot.className = "dot"; dot.textContent = "Not signed in";
+    put("mine", gate("Sign in to your desk.", `Signing proves you own ${shortW(myW)}. It is free, it sends nothing on chain, and it lasts 24 hours.`, `<button class="btn pri" type="button" id="b-sign"${busy ? " disabled" : ""}>${busy ? "Waiting for your wallet…" : "Sign in"}</button>`, ruleSpecs()));
+    const b = $("b-sign"); if (b) b.onclick = signIn; return;
+  }
+  if (me && me.storage === false){
+    dot.className = "dot"; dot.textContent = "Preview";
+    put("mine", gate("The desk opens at launch.", "Sign-in works. Challenges start as soon as the desk’s storage is switched on.", "", holdLine() + ruleSpecs())); return;
+  }
+  const cur = me && me.current;
+  if (!cur){
+    dot.className = "dot live"; dot.textContent = shortW(myW);
+    const last = me && me.last;
+    const can = !desk || !desk.holderCheck || (hold && hold.ok);
+    const vb = last ? `<div class="card vban ${last.st}" style="margin-bottom:16px"><span class="label">Last challenge · ${L.age(last.done)} ago</span><div class="vt">${last.st === "pass" ? "Passed." : "Failed."}</div><p>${L.esc(last.why || "")}. Final equity ${f2(last.eq)} SOL (${sgn(last.pnl)}) after ${last.n} trades in ${dur(last.done - last.at)}.</p>${last.st === "pass" ? fundedBox(last) : ""}</div>` : "";
+    put("mine", vb + gate(last ? "Run it again." : "Ready when you are.", `Your challenge starts the second you press start: ${R.start} SOL of paper and ${R.days} days on the clock. ${can ? "" : `This wallet needs at least ${L.num(R.minHold)} ${L.TICK} to start.`}`, `<button class="btn pri" type="button" id="b-start"${busy || !can ? " disabled" : ""}>${busy ? "Starting…" : "Start the challenge"}</button>${can ? "" : `<a class="btn" data-buy href="#">Buy ${L.TICK}</a>`}<button class="btn" type="button" id="b-out">Sign out</button>`, holdLine() + ruleSpecs()));
+    const s = $("b-start"); if (s) s.onclick = startRun;
+    $("b-out").onclick = () => { setTok(null); hold = null; renderMine(); };
+    L.wire(); drawCharts(); return;
+  }
+  dot.className = "dot live"; dot.textContent = `Live · ${shortW(myW)}`;
+  put("mine", `<div class="term"><div class="card chal">${cardHTML(cur, "mine", { noPos: true })}</div><div class="card tbox" id="tbox"></div></div>
+    <div class="term" style="margin-top:16px"><div class="card plist"><div class="chead" style="height:30px"><span>Positions</span><span>Cost · Value · PnL</span></div>${posList(cur)}</div><div class="card hist"><div class="chead" style="height:30px"><span>Your trades</span><span>${cur.n} total</span></div>${histList(cur)}</div></div>`);
+  renderTbox(); drawCharts();
+  document.querySelectorAll("[data-sell]").forEach(b => b.onclick = () => trade("sell", b.dataset.sell, +b.dataset.f));
+}
+function posList(cur){
+  if (!cur.pos.length) return `<p class="muted" style="padding:10px 0;font-size:14px">No open positions. Pick a coin and buy.</p>`;
+  return cur.pos.map(p => `<div class="pr2"><div class="coin">${L.av(p.img, p.sym)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">$${L.esc((p.sym || "?").toUpperCase())}${p.stale ? ` <span class="muted">· no price</span>` : ""}</span></div><span class="hm">${f2(p.c)}</span><span>${f2(p.val)}</span><span class="hm ${p.pnl >= 0 ? "up" : "down"}">${sgn(p.pnl)}</span><div class="bt"><button class="btn sm" type="button" data-sell="${p.m}" data-f=".5"${busy ? " disabled" : ""}>50%</button><button class="btn sm" type="button" data-sell="${p.m}" data-f="1"${busy ? " disabled" : ""}>Sell all</button></div></div>`).join("");
+}
+function histList(cur){
+  if (!cur.tr.length) return `<p class="muted" style="padding:10px 0;font-size:14px">Your fills show here, with the slippage each one paid.</p>`;
+  return cur.tr.slice(0, 10).map(t => `<div class="hr"><span class="muted">${L.age(t.t)}</span><span class="side-b ${t.s}">${t.s === "b" ? "Buy" : "Sell"}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">$${L.esc((t.sym || "?").toUpperCase())} · ${f2(t.sol)} SOL</span><span class="hm muted">slip ${t.imp.toFixed(2)}%</span><span class="${t.s === "s" ? (t.pnl >= 0 ? "up" : "down") : "muted"}">${t.s === "s" ? (t.pnl >= 0 ? "+" : "−") + f2(Math.abs(t.pnl)) : "—"}</span></div>`).join("");
+}
+function fundedBox(last){
+  const tr = desk && desk.treasury, alloc = tr && tr.on ? Math.min(R.start, Math.max(0, tr.totalSol * .1)) : R.start;
+  return `<div class="fw"><span class="label">Funded wallet · <span class="ex">Preview</span></span><p style="color:var(--ink)">You passed, so this is the wallet you would trade: <b class="mono">${f2(alloc)} SOL</b> from the treasury. You would keep ${R.split}% of its profit and ${100 - R.split}% would buy ${L.TICK}.</p><p class="note">Funded wallets and payouts are a preview. No SOL moves yet.</p></div>`;
+}
+
+/* ---------- trade box ---------- */
+let amt = 0.5;
+async function pick(mint){
+  if (!L.isAddr(mint)){ sel = { err: "That isn’t a Solana token address." }; renderTbox(); return; }
+  sel = { mint, loading: true }; renderTbox();
+  await L.loadPrices([mint]);
+  const i = L.info(mint);
+  sel = i ? { mint, i } : { mint, err: "No live price on DexScreener for this coin yet." };
+  renderTbox();
+}
+function renderTbox(){
+  const box = $("tbox"); if (!box || !me || !me.current) return;
+  const cur = me.current, held = sel && sel.mint ? cur.pos.find(p => p.m === sel.mint) : null;
+  const elig = L.coins.map(c => ({ c, i: L.info(c.mint) })).filter(x => x.i && x.i.liq >= R.minLiq).slice(0, 8);
+  let body = "";
+  if (sel && sel.loading) body = `<div class="sel"><span class="muted">Loading price…</span></div>`;
+  else if (sel && sel.err) body = `<div class="msg bad">${L.esc(sel.err)}</div>`;
+  else if (sel && sel.i){
+    const i = sel.i, liqOk = i.liq >= R.minLiq, room = Math.max(0, R.maxPos - (held ? held.c : 0));
+    const a = +amt || 0, e = a > 0 ? estBuy(a, i) : null;
+    const checks = [[`Liquidity ${L.usd(i.liq)} ≥ ${L.usd(R.minLiq)}`, liqOk], [`Position after ${f2((held ? held.c : 0) + a)} / ${R.maxPos} SOL`, a <= room + 1e-9], [`Cash ${f2(cur.cash)} SOL`, a <= cur.cash + 1e-9], [`At least ${R.minTrade} SOL`, a >= R.minTrade]];
+    const ok = checks.every(c => c[1]) && !busy;
+    body = `<div class="sel">${L.av(i.img, i.sym)}<div class="nm"><b>${L.esc(i.name || i.sym)}</b><small>$${L.esc((i.sym || "").toUpperCase())} · ${L.short(sel.mint)}</small></div><div class="px">${L.usd(i.priceUsd)}<small>mcap ${L.usd(i.mcap)}</small></div></div>
+      <div class="amt"><label class="in"><input id="amt" type="text" inputmode="decimal" value="${a || ""}" aria-label="Amount in SOL"><span>SOL</span></label></div>
+      <div class="qk"><button type="button" data-a="0.25">0.25</button><button type="button" data-a="0.5">0.5</button><button type="button" data-a="1">1</button><button type="button" data-a="${Math.min(cur.cash, room).toFixed(2)}">Max</button></div>
+      <dl class="est">${e ? `<div><dt>You get</dt><dd>${L.num(e.qty)} $${L.esc((i.sym || "").toUpperCase())}</dd></div><div><dt>Slippage</dt><dd>${e.impact.toFixed(2)}%</dd></div><div><dt>Swap fee</dt><dd>${f2(e.feeSol)} SOL</dd></div>` : ""}${checks.map(([t, g]) => `<div><dt>${t}</dt><dd class="${g ? "ok" : "no"}">${g ? "✓" : "✗"}</dd></div>`).join("")}</dl>
+      <button class="btn pri" type="button" id="b-buy"${ok ? "" : " disabled"}>${busy ? "Filling…" : `Buy $${L.esc((i.sym || "").toUpperCase())}`}</button>
+      ${held ? `<p class="note">You hold ${f2(held.c)} SOL of this coin (worth ${f2(held.val)} now).</p>` : ""}`;
+  } else body = `<p class="muted" style="font-size:14px">Paste a CA or pick a LaunchLab coin below. The server prices every fill itself.</p>`;
+  box.innerHTML = `<div class="chead" style="height:auto"><span>Trade</span><span>${f2(cur.cash)} SOL cash</span></div>
+    <form class="search" id="pick" novalidate><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><input id="pick-q" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a coin’s CA" value="${sel && sel.mint ? sel.mint : ""}" aria-label="Coin contract address"><button class="btn sm" type="submit">Load</button></form>
+    <div class="picks">${elig.length ? elig.map(x => `<button class="chip" type="button" data-pick="${x.c.mint}">${L.av(x.c.img, x.c.sym)}$${L.esc(x.c.sym.toUpperCase())}</button>`).join("") : `<span class="note">LaunchLab coins with ${L.usd(R.minLiq)}+ liquidity show here.</span>`}</div>
+    ${body}
+    ${flash ? `<div class="msg ${flash[0]}">${L.esc(flash[1])}</div>` : ""}`;
+  $("pick").onsubmit = e => { e.preventDefault(); flash = null; pick($("pick-q").value.trim()); };
+  box.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { flash = null; pick(b.dataset.pick); });
+  box.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { amt = +b.dataset.a; renderTbox(); });
+  const ai = $("amt"); if (ai) ai.oninput = () => { amt = ai.value.replace(",", "."); clearTimeout(ai._t); ai._t = setTimeout(() => { const p = ai.selectionStart; renderTbox(); const n = $("amt"); if (n){ n.focus(); n.setSelectionRange(p, p); } }, 350); };
+  const bb = $("b-buy"); if (bb) bb.onclick = () => trade("buy", sel.mint, +amt);
+}
+// Live marking between server checks: same maths as the server, on fresh DexScreener prices.
+async function liveMark(){
+  const cur = me && me.current; if (!cur || !cur.pos.length || busy) return;
+  await L.loadPrices(cur.pos.map(p => p.m));
+  let eq = cur.cash;
+  cur.pos.forEach(p => { const i = L.info(p.m); if (i && i.liq){ p.val = estSell(p.q, i); p.pnl = (p.val / p.c - 1) * 100; } eq += p.val; });
+  cur.eq = eq; cur.pnl = (eq / R.start - 1) * 100;
+  const ae = document.activeElement; if (ae && ae.id === "amt") return;
+  renderMine();
+}
+
+/* ---------- leaderboard, verdicts, profiles ---------- */
+function miniRail(e){ const m = railPct(e), s = railPct(R.start); return `<span class="mini"><span class="lo"></span><span class="hi"><i style="width:${Math.max(0, (m - s) / (100 - s) * 100)}%"></i></span><span class="m" style="left:${m}%"></span></span>`; }
+function renderBoard(){
+  const live = desk ? desk.live : [];
+  put("lb-rows", live.length ? live.map((s, i) => `<div class="trow act" data-trader="${s.w}" tabindex="0"><span class="n muted">${i + 1}</span><div class="who2">${L.av(null, s.w.slice(0, 2), "sq")}<b>${shortW(s.w)}</b></div><span class="n r hm">${Math.max(1, Math.ceil((Date.now() - s.at) / DAY))}/${R.days}</span><span class="n r hm">${s.n}</span><span class="n r hm">${f2(s.eq)}</span><span class="n r ${s.pnl >= 0 ? "up" : "down"}">${sgn(s.pnl)}</span><span class="n r hm down">${f2(Math.max(0, s.eq - FLR()))}</span><span class="r hm">${miniRail(s.eq)}</span></div>`).join("")
+    : `<div class="empty"><b>No live challenges yet</b>${desk && desk.storage === false ? "The desk opens at launch." : "The first trader to start shows up here."} <a href="#challenge" class="up">Start yours</a></div>`);
+  const vd = (desk ? desk.verdicts : []).filter(v => vdTab === "all" || v.st === vdTab);
+  put("vd-rows", vd.length ? vd.map(v => `<div class="trow act" data-trader="${v.w}" tabindex="0"><span><span class="tag ${v.st === "pass" ? "up" : "down"}">${v.st === "pass" ? "Passed" : "Failed"}</span></span><div class="who2">${L.av(null, v.w.slice(0, 2), "sq")}<b>${shortW(v.w)}</b></div><span class="n r ${v.pnl >= 0 ? "up" : "down"}">${sgn(v.pnl)}</span><span class="hm" style="color:var(--ink-2);font-size:13.5px">${L.esc(v.why || "")}</span><span class="n r hm">${dur(v.done - v.at)}</span><span class="n r hm muted">${L.age(v.done)}</span></div>`).join("")
+    : `<div class="empty"><b>No verdicts yet</b>Passed and failed challenges are listed here forever.</div>`);
+}
+async function openTrader(w, scroll = true){
+  if (!L.isAddr(w)) return;
+  const sec = $("trader"); sec.hidden = false;
+  put("prof", `<div class="card" style="padding:22px"><span class="muted">Loading ${shortW(w)}…</span></div>`);
+  if (scroll) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  try { history.replaceState(null, "", "#t=" + w); } catch (e){}
+  try { prof = await api(`/api/me?w=${w}`); } catch (e){ put("prof", `<div class="card" style="padding:22px"><span class="down">${L.esc(e.message)}</span></div>`); return; }
+  const s = prof.stats || {}, cur = prof.current;
+  put("prof", `<div class="prof-h"><span class="label">Trader profile</span><h2>${shortW(w)}</h2><button class="btn sm" type="button" id="p-copy">Copy link</button><a class="btn sm" href="https://solscan.io/account/${w}" target="_blank" rel="noopener">Solscan</a><button class="btn sm" type="button" id="p-close" style="margin-left:auto">Close</button></div>
+    <div class="card stats"><div class="stat"><span class="label">Challenges</span><b>${s.runs || 0}</b><small>since the desk opened</small></div><div class="stat"><span class="label">Passed</span><b class="up">${s.passed || 0}</b><small>hit +${R.target}% in time</small></div><div class="stat"><span class="label">Failed</span><b class="down">${s.failed || 0}</b><small>floor or out of time</small></div><div class="stat"><span class="label">Best run</span><b>${s.best == null ? "—" : sgn(s.best)}</b><small>final or current equity</small></div></div>
+    ${cur ? `<div class="card chal" style="padding:18px 20px">${cardHTML(cur, "prof", { posMax: 6 })}</div>` : ""}
+    <div class="card tbl vdt"><div class="thead"><span>Result</span><span>Started</span><span class="r">Final</span><span>Reason</span><span class="r">Ran for</span><span class="r">Trades</span></div>${(prof.history || []).map(v => `<div class="trow"><span><span class="tag ${v.st === "pass" ? "up" : "down"}">${v.st === "pass" ? "Passed" : "Failed"}</span></span><span class="n muted">${new Date(v.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span><span class="n r ${v.pnl >= 0 ? "up" : "down"}">${sgn(v.pnl)}</span><span class="hm" style="color:var(--ink-2);font-size:13.5px">${L.esc(v.why || "")}</span><span class="n r hm">${dur(v.done - v.at)}</span><span class="n r hm">${v.n}</span></div>`).join("") || `<div class="empty">${cur ? "First challenge still running." : "No challenges from this wallet yet."}</div>`}</div>`);
+  drawCharts();
+  $("p-copy").onclick = e => L.copy(location.origin + location.pathname + "#t=" + w, e.currentTarget);
+  $("p-close").onclick = () => { sec.hidden = true; prof = null; try { history.replaceState(null, "", location.pathname); } catch (e){} };
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-trader]"); if (t) openTrader(t.dataset.trader); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches("[data-trader]")) openTrader(e.target.dataset.trader); });
+
+/* ---------- coins ---------- */
+function renderCoins(){
+  const l = L.sortCoins(L.coins, tab).slice(0, showN);
+  put("rows", l.map(c => { const i = L.info(c.mint), liq = i ? i.liq : null, ok = liq != null && liq >= R.minLiq;
+    return `<div class="trow"><div class="coin">${L.av(c.img, c.sym)}<div class="nm"><b>${L.esc(c.name)}</b><small>$${L.esc(c.sym.toUpperCase())}</small></div></div><div class="n r hm">${L.usd(c.mcap)}</div><div class="n r ${liq == null ? "muted" : ok ? "up" : "down"}">${liq == null ? "—" : L.usd(liq)}</div>${L.prog(c).replace('class="prog r full"', 'class="prog r hm"')}<div class="n r hm muted">${L.age(c.at)}</div><div class="r" style="display:flex;justify-content:flex-end"><button class="btn sm" type="button" data-trade="${c.mint}">Trade</button></div></div>`; }).join("") || `<div class="empty">Loading coins from Raydium LaunchLab…</div>`);
+  const m = $("more"); if (m) m.hidden = L.sortCoins(L.coins, tab).length <= showN;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-trade]"); if (!b) return;
+  flash = null;
+  if (me && me.current){ $("challenge").scrollIntoView({ behavior: "smooth" }); pick(b.dataset.trade); }
+  else { flash = ["bad", "Start a challenge first, then pick a coin to trade."]; renderMine(); $("challenge").scrollIntoView({ behavior: "smooth" }); }
+});
+
+/* ---------- treasury + numbers ---------- */
+function renderTreasury(){
+  const tr = desk && desk.treasury, st = desk ? desk.stats : { started: 0, passed: 0, failed: 0, live: 0 };
+  const d = $("tre-dot"); d.className = "dot" + (tr && tr.on ? " live" : ""); d.textContent = tr && tr.on ? "Live" : "Preview";
+  put("tre-big", `<span class="label">Treasury</span><div class="big-num">${tr && tr.on ? f2(tr.totalSol) : "—"}<small>SOL${tr && tr.usd ? ` · ${L.usd(tr.usd)}` : ""}</small></div>
+    <div class="tre-parts"><div><span class="label">Unclaimed platform fees</span><b>${tr && tr.on ? f2(tr.unclaimedSol) : "—"}</b><small class="muted">in the LaunchLab fee vault</small></div><div><span class="label">Treasury wallet</span><b>${tr && tr.on ? f2(tr.walletSol) : "—"}</b><small class="muted">${tr && tr.wallet ? `<a href="https://solscan.io/account/${tr.wallet}" target="_blank" rel="noopener">${L.short(tr.wallet)}</a>` : "set at launch"}</small></div></div>
+    <p class="note">${tr && tr.on ? "Read live from the chain every minute." : "Goes live when FUNDED’s LaunchLab platform config is set. Until then this shows nothing rather than a made-up number."}</p>`);
+  const rate = st.passed + st.failed ? Math.round(st.passed / (st.passed + st.failed) * 100) + "%" : "—";
+  put("stat-row", [["Started", st.started || 0, "challenges so far"], ["Live now", st.live || 0, "on the desk"], ["Passed", st.passed || 0, `${st.failed || 0} failed`], ["Pass rate", rate, "passed ÷ finished"]].map(([k, v, s]) => `<div class="stat"><span class="label">${k}</span><b>${v}</b><small>${s}</small></div>`).join(""));
+  const alloc = tr && tr.on ? Math.min(R.start, Math.max(0, tr.totalSol * .1)) : R.start;
+  put("funded-box", `<div class="rh"><b>Funded wallets</b><span class="ex">Preview</span></div>
+    <div class="rl"><span>Wallet per pass</span><em>${f2(alloc)} SOL</em><small>10 SOL, or 10% of the treasury if that is smaller</small></div>
+    <div class="rl"><span>Trader keeps</span><em>${R.split}%</em><small>of the funded wallet’s profit</small></div>
+    <div class="rl"><span>Buys ${L.TICK}</span><em>${100 - R.split}%</em><small>the rest of the profit goes back into the coin</small></div>
+    <div class="rl"><span>Wallets issued</span><em>${st.passed || 0}</em><small>one per passed challenge</small></div>
+    <div class="rf"><span>Funded wallets and payouts are not live. No SOL moves yet.</span></div>`);
+  ["fees", "fees-doc"].forEach(id => { const f = $(id); if (f) L.feeSplit(f); });
+}
+
+/* ---------- loops ---------- */
+async function loadDesk(){
+  try { desk = await api("/api/desk"); if (desk.rules) R = Object.assign({}, R, desk.rules); lastAt = Date.now(); }
+  catch (e){ if (!desk) desk = null; }
+  renderDesk(); renderBoard(); renderTreasury(); drawCharts();
+}
+function render(){ renderDesk(); renderBoard(); renderCoins(); renderTreasury(); drawCharts(); put("upd", lastAt ? `updated ${L.age(lastAt)} ago` : "connecting"); if (me && me.current) renderTbox(); }
+L.onWallet(async w => {
+  if (w === myW) return;
+  myW = w; me = null; sel = null; flash = null;
+  if (tok && tok.w !== w) { hold = null; }
+  else if (tok) hold = tok.hold || hold;
+  renderMine();
+  if (w){ await loadMe(); renderMine(); }
+});
+const tabs = $("tabs"); if (tabs) tabs.addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (!b) return; tab = b.dataset.tab; showN = 10; tabs.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderCoins(); });
+$("vd-tabs").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return; vdTab = b.dataset.v; $("vd-tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderBoard(); });
+const mb = $("more-b"); if (mb) mb.addEventListener("click", () => { showN += 20; renderCoins(); });
+$("find").addEventListener("submit", e => { e.preventDefault(); openTrader($("find-q").value.trim()); });
+$("s-search").addEventListener("click", () => { $("board").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("find-q").focus(), 400); });
+addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); $("s-search").click(); } });
+addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(drawCharts, 120); });
+const io = new IntersectionObserver(es => { const v = es.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]; if (v) document.querySelectorAll("#snav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + v.target.id)); }, { rootMargin: "-35% 0px -55% 0px" });
+["live", "challenge", "board", "verdicts", "coins", "treasury", "docs"].forEach(id => { const e = $(id); if (e) io.observe(e); });
+setInterval(() => { if (lastAt) put("upd", `updated ${L.age(lastAt)} ago`); }, 1000);
+["r-fee"].forEach(id => put(id, R.fee)); put("r-liq", L.usd(R.minLiq));
+document.querySelectorAll(".r-target").forEach(e => e.textContent = R.target); document.querySelectorAll(".r-days").forEach(e => e.textContent = R.days);
+document.querySelectorAll(".r-split").forEach(e => e.textContent = R.split); document.querySelectorAll(".r-split2").forEach(e => e.textContent = 100 - R.split);
+let coinPx = 0;
+L.start(async () => {
+  render();
+  if (L.coins.length && Date.now() - coinPx > 30000){ coinPx = Date.now(); await L.loadPrices(L.sortCoins(L.coins, tab).slice(0, 30).map(c => c.mint)); renderCoins(); if (me && me.current) renderTbox(); }
+});
+renderMine();
+if (onSite){ loadDesk(); setInterval(loadDesk, 20000); setInterval(async () => { if (myW && !busy){ await loadMe(); const ae = document.activeElement; if (!(ae && ae.id === "amt")) renderMine(); } }, 30000); setInterval(liveMark, 10000); }
+const hashT = (location.hash.match(/^#t=([1-9A-HJ-NP-Za-km-z]{32,44})$/) || [])[1]; if (hashT && onSite) openTrader(hashT, true);
+</script>
+</body>
+</html>
